@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CompanyTimeline } from '../../components/about/CompanyTimeline';
+import { TeamSection } from '../../components/about/TeamSection';
+import { credentialsConfig } from '../../config/credentials';
+import { ArrowRight, Compass, Eye, ShieldCheck, Leaf, Cpu, Award, Briefcase, UserCheck } from 'lucide-react';
+
+const principles = [
+  'Architect for security and least-privilege access from day one.',
+  'Prefer managed services and automation over manual server maintenance.',
+  'Design infrastructure as version-controlled, repeatable code.',
+  'Evaluate cost and sustainability alongside performance and availability.',
+  'Communicate trade-offs clearly without hype or vendor lock-in.',
+];
+
+const technologies = [
+  'Amazon Web Services (AWS)',
+  'Microsoft Azure',
+  'Google Cloud Platform',
+  'Terraform & OpenTofu',
+  'Docker & Kubernetes (EKS / AKS / GKE)',
+  'GitHub Actions & GitLab CI',
+  'Prometheus, Grafana & CloudWatch',
+  'Python, TypeScript & Go Automation',
+];
+
+const milestones = [
+  {
+    period: '2015',
+    title: 'Foundation & Infrastructure Consulting',
+    detail: 'Began supporting organizations with infrastructure modernization, server consolidation, and early cloud adoption.',
+  },
+  {
+    period: 'Cloud & AWS Focus',
+    title: 'Enterprise AWS & DevOps Practice',
+    detail: 'Expanded into structured AWS landing zones, Infrastructure as Code, automated CI/CD, and cloud security governance.',
+  },
+  {
+    period: 'Today',
+    title: 'Sustainable Cloud & Multi-Cloud Engineering',
+    detail: 'Delivering cost-aware, resilient, and energy-conscious cloud platforms across AWS, Azure, Google Cloud, and hybrid environments.',
+  },
+];
+
+const founders = [
+  {
+    name: 'Mir Idris Ahmed',
+    role: 'Founder & CEO',
+    summary:
+      'Provides strategic direction, enterprise client leadership, and long-term vision for EcoCloud Tech’s cloud transformation and consulting practice.',
+  },
+  {
+    name: 'Shireen Tabassum',
+    role: 'Co-Founder & COO',
+    summary:
+      'Oversees operational delivery, engineering governance, customer success processes, and structured execution across cloud engagements.',
+  },
+];
+
+const differentiators = [
+  {
+    title: 'Business-Aligned Architecture',
+    detail: 'Cloud decisions guided by real operational goals rather than unnecessary complexity.',
+  },
+  {
+    title: 'Security by Design',
+    detail: 'Least-privilege IAM, encryption, and network isolation built into every layer.',
+  },
+  {
+    title: 'Automation & Repeatability',
+    detail: 'Infrastructure as Code and CI/CD pipelines that eliminate manual configuration drift.',
+  },
+  {
+    title: 'Sustainable Efficiency',
+    detail: 'Right-sized compute, lifecycle tiering, and FinOps visibility to reduce waste.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Us | EcoCloud Tech"
+  description="Meet the leadership and engineering team behind EcoCloud Tech—helping organizations modernize, secure, and manage cloud infrastructure."
+>
+  {/* 1. Hero Section */}
+  <section class="relative py-14 sm:py-20 overflow-hidden border-b border-[#233957]/60">
+    <div class="pointer-events-none absolute inset-0 bg-cloud-grid opacity-25" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-radial-glow" aria-hidden="true"></div>
+    <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#5CE65C] mb-2.5">
+        About EcoCloud Tech
+      </p>
+      <h1 class="heading-hero font-heading font-extrabold text-[#F5F9FF] mb-4">
+        Built on Expertise.{' '}
+        <span class="text-gradient-eco">Driven by Innovation.</span>
+      </h1>
+      <p class="text-base sm:text-lg text-[#A7B7CC] leading-relaxed">
+        Ecocloud Services Private Limited helps organizations adopt, modernize, and manage multi-cloud and enterprise technology through practical engineering, thoughtful architecture, and measurable business outcomes.
+      </p>
+    </div>
+  </section>
+
+  {/* 2. Our Company Story */}
+  <section id="story" class="py-14 sm:py-18">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#00C8FF] mb-2">Our Company Story</p>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white">
+            Practical Cloud Consulting Grounded in Real Operations
+          </h2>
+        </div>
+        <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-[#A8B4C9] leading-relaxed">
+          <p>
+            EcoCloud Tech was established to bridge the gap between ambitious cloud strategy and disciplined day-to-day infrastructure engineering. We partner with IT leaders, software teams, and operations groups to modernize legacy systems without unnecessary disruption.
+          </p>
+          <p>
+            Every engagement is built around clarity: documented architectures, repeatable Infrastructure as Code, transparent cost governance, and a shared commitment to sustainable cloud operations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 3. Our Mission & Vision */}
+  <section class="pb-14 sm:pb-20">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="glass-panel rounded-3xl p-7 sm:p-9">
+        <div class="w-11 h-11 rounded-xl bg-[#00C8FF]/10 border border-[#00C8FF]/30 flex items-center justify-center text-[#00C8FF] mb-4">
+          <Compass className="w-5 h-5" aria-hidden="true" />
+        </div>
+        <h2 class="font-heading text-2xl font-bold text-white mb-3">Our Mission</h2>
+        <p class="text-sm sm:text-base text-[#A8B4C9] leading-relaxed">
+          To empower growing and enterprise organizations with secure, well-architected, and sustainable cloud platforms that simplify operations and support long-term business agility.
+        </p>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-7 sm:p-9">
+        <div class="w-11 h-11 rounded-xl bg-[#5CE65C]/10 border border-[#5CE65C]/30 flex items-center justify-center text-[#5CE65C] mb-4">
+          <Eye className="w-5 h-5" aria-hidden="true" />
+        </div>
+        <h2 class="font-heading text-2xl font-bold text-white mb-3">Our Vision</h2>
+        <p class="text-sm sm:text-base text-[#A8B4C9] leading-relaxed">
+          A cloud ecosystem where technical excellence, cost transparency, and energy-conscious engineering work together to deliver dependable digital infrastructure.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* 4. Our Journey Since 2015 (Interactive Timeline) */}
+  <CompanyTimeline client:visible />
+
+  {/* 5. Our Founders & Leadership */}
+  <section id="leadership" class="py-14 sm:py-20 border-b border-[#233957]/60">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#A855F7] mb-2">Executive Leadership</p>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-2">Our Founders & Leadership</h2>
+        <p class="text-sm sm:text-base text-[#A8B4C9]">
+          Guiding EcoCloud Tech’s strategy, engineering standards, and client partnerships.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {founders.map((f) => (
+          <article class="glass-panel rounded-3xl p-7 flex items-start gap-5">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-[#00C8FF]/20 to-[#A855F7]/20 border border-[#00C8FF]/40 flex items-center justify-center text-[#00C8FF]">
+              <UserCheck className="w-7 h-7" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 class="font-heading text-xl font-bold text-white">{f.name}</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#FF9900] mt-0.5 mb-3">{f.role}</p>
+              <p class="text-sm text-[#A8B4C9] leading-relaxed">{f.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 6. Meet Our Team — New Interactive Section */}
+  <TeamSection client:visible isDev={import.meta.env.DEV} />
+
+  {/* 7. Our Technical Expertise */}
+  <section id="approach" class="py-14 sm:py-20 bg-[#07152D]/45 border-y border-[#233957]/60 scroll-mt-24">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-7">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-5 flex items-center gap-2.5">
+          <Cpu className="w-6 h-6 text-[#00C8FF]" aria-hidden="true" />
+          <span>Our Technical Expertise</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {technologies.map((tech) => (
+            <div class="px-4 py-3 rounded-xl bg-[#020817]/75 border border-[#233957] text-sm text-[#E2E8F0]">
+              {tech}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8">
+        <h3 class="font-heading text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-[#5CE65C]" aria-hidden="true" />
+          <span>Engineering Principles</span>
+        </h3>
+        <ul class="space-y-3">
+          {principles.map((pr, idx) => (
+            <li class="flex items-start gap-3 text-sm text-[#E2E8F0]">
+              <span class="font-mono text-xs text-[#00C8FF] mt-0.5">0{idx + 1}</span>
+              <span>{pr}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* 8. Partnerships & Credentials */}
+  <section class="py-14 sm:py-18">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-[#FF9900] mb-2">
+          <Award className="w-4 h-4" aria-hidden="true" />
+          <span>Partnerships & Credentials</span>
+        </div>
+        <h2 class="font-heading text-2xl font-bold text-white mb-3">
+          Verified Ecosystem Alignment
+        </h2>
+        <p class="text-sm text-[#A8B4C9] max-w-3xl">
+          EcoCloud Tech aligns its architectures with AWS Well-Architected best practices and modern multi-cloud standards. Formal partner tier badges and individual certifications are published here only after written verification.
+        </p>
+
+        {(credentialsConfig.showPartnerCredentials || credentialsConfig.showCertifications) && (
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            {credentialsConfig.showPartnerCredentials &&
+              credentialsConfig.partnerCredentials.map((b) => (
+                <span class="px-3 py-1.5 rounded-lg bg-[#020817] border border-[#233957] text-xs text-white">
+                  {b.label} — {b.issuer}
+                </span>
+              ))}
+            {credentialsConfig.showCertifications &&
+              credentialsConfig.certifications.map((c) => (
+                <span class="px-3 py-1.5 rounded-lg bg-[#020817] border border-[#233957] text-xs text-white">
+                  {c.label}
+                </span>
+              ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {/* 9. Why Choose EcoCloud Tech */}
+  <section class="pb-14 sm:pb-20">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-6">Why Choose EcoCloud Tech</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {differentiators.map((d) => (
+          <div class="card-enterprise rounded-2xl p-5">
+            <h3 class="font-heading text-base font-bold text-white mb-2">{d.title}</h3>
+            <p class="text-xs sm:text-sm text-[#A8B4C9] leading-relaxed">{d.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 10. Join Our Team — Careers CTA */}
+  <section class="py-14 sm:py-18 bg-[#07152D]/45 border-y border-[#233957]/60">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-2xl space-y-2.5">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#5CE65C]">
+            <Briefcase className="w-4 h-4" aria-hidden="true" />
+            <span>Join Our Team</span>
+          </div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white">
+            Build the Future of Cloud Technology with Us.
+          </h2>
+          <p class="text-sm sm:text-base text-[#A8B4C9] leading-relaxed">
+            Explore opportunities to work on cloud infrastructure, DevOps automation, cybersecurity, and enterprise technology solutions.
+          </p>
+        </div>
+
+        <a
+          href="/contact/?interest=Careers+%26+Opportunities"
+          class="btn-secondary px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2 shrink-0 border-[#00C8FF]/50 hover:border-[#00C8FF]"
+        >
+          <span>Explore Career Opportunities</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* 11. Contact Us CTA */}
+  <section class="py-14 sm:py-18">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5CE65C]">
+        <Leaf className="w-4 h-4" aria-hidden="true" />
+        <span>Our Commitment to Customers</span>
+      </div>
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white">
+        Ready to Discuss Your Cloud Roadmap?
+      </h2>
+      <p class="text-sm sm:text-base text-[#A8B4C9] max-w-xl mx-auto">
+        Connect with our leadership and engineering team to plan your next migration, modernization, or managed cloud initiative.
+      </p>
+      <div class="pt-2">
+        <a
+          href="/contact/"
+          class="btn-primary px-7 py-3.5 rounded-xl text-sm inline-flex items-center gap-2"
+        >
+          <span>Talk to a Cloud Expert</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

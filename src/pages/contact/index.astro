@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ContactForm } from '../../components/contact/ContactForm';
+import { siteConfig } from '../../config/site';
+import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+
+const { contact } = siteConfig;
+---
+
+<BaseLayout
+  title="Contact EcoCloud Tech | Talk to a Cloud Expert"
+  description="Discuss your cloud infrastructure, AWS migration, modernization, security, DevOps automation, or managed operations requirements with EcoCloud Tech."
+>
+  <section class="relative py-14 sm:py-20 overflow-hidden border-b border-[#233957]/60">
+    <div class="pointer-events-none absolute inset-0 bg-cloud-grid opacity-25" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-radial-glow" aria-hidden="true"></div>
+    <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#FF9900] mb-2.5">
+        Start a Conversation
+      </p>
+      <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-white mb-4">
+        Let's Build Your Next <span class="text-gradient-cloud">Cloud Solution.</span>
+      </h1>
+      <p class="text-base sm:text-lg text-[#A8B4C9] leading-relaxed">
+        Discuss your cloud infrastructure, modernization, security, automation, or managed operations requirements with the EcoCloud Tech team.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-20">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-7">
+        <ContactForm client:load />
+      </div>
+
+      <div class="lg:col-span-5 space-y-6">
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+          <h2 class="font-heading text-xl font-bold text-white">Direct Contact Channels</h2>
+
+          <div class="space-y-4 text-sm text-[#A8B4C9]">
+            {contact.email && (
+              <div class="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-[#00C8FF] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-white">Business Email</p>
+                  <a href={`mailto:${contact.email}`} class="hover:text-[#00C8FF] transition-colors">
+                    {contact.email}
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {contact.phone && (
+              <div class="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-[#FF9900] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-white">Phone</p>
+                  <span>{contact.phone}</span>
+                </div>
+              </div>
+            )}
+
+            {contact.officeLocation && (
+              <div class="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-[#5CE65C] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-white">Office</p>
+                  <span>{contact.officeLocation}</span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-3">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5CE65C]">
+            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+            <span>What Happens Next</span>
+          </div>
+          <ol class="space-y-2.5 text-xs sm:text-sm text-[#A8B4C9]">
+            <li><strong class="text-white">1. Discovery Call:</strong> Review your current workloads, goals, and timeline.</li>
+            <li><strong class="text-white">2. Architecture Assessment:</strong> Identify risks, modernization options, and cost levers.</li>
+            <li><strong class="text-white">3. Practical Roadmap:</strong> Receive a clear, phased engineering proposal.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

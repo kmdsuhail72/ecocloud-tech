@@ -1,0 +1,81 @@
+---
+import type { IndustrySolution } from '../../content/industries';
+import { Factory, Landmark, HeartPulse, ShoppingBag, Car, Code2, ArrowRight, CheckCircle2 } from 'lucide-react';
+
+interface Props {
+  industry: IndustrySolution;
+}
+
+const { industry } = Astro.props;
+
+const iconMap: Record<string, any> = {
+  Factory,
+  Landmark,
+  HeartPulse,
+  ShoppingBag,
+  Car,
+  Code2,
+};
+
+const Icon = iconMap[industry.icon] || Factory;
+---
+
+<article class="card-enterprise rounded-3xl p-6 sm:p-7 flex flex-col justify-between group relative overflow-hidden">
+  {/* Top accent line */}
+  <div
+    class="h-1 w-14 rounded-full mb-5 transition-all duration-300 group-hover:w-24"
+    style={`background: ${industry.accentColor}; box-shadow: 0 0 12px ${industry.accentColor}66;`}
+  />
+
+  <div>
+    <div class="flex items-center gap-3.5 mb-4">
+      <div
+        class="w-12 h-12 rounded-2xl flex items-center justify-center border shrink-0 transition-transform duration-300 group-hover:scale-105"
+        style={`background: ${industry.accentColor}18; border-color: ${industry.accentColor}55; color: ${industry.accentColor};`}
+      >
+        <Icon className="w-6 h-6" aria-hidden="true" />
+      </div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#A8B4C9]">
+          {industry.name}
+        </span>
+        <h3 class="font-heading text-xl font-bold text-white leading-snug">
+          {industry.cardTitle}
+        </h3>
+      </div>
+    </div>
+
+    <p class="text-sm text-[#A8B4C9] leading-relaxed mb-5">
+      {industry.description}
+    </p>
+
+    {/* 3 Key Cloud Capabilities */}
+    <ul class="space-y-2 mb-5">
+      {industry.keyServices.slice(0, 3).map((cap) => (
+        <li class="flex items-center gap-2 text-xs text-[#E2E8F0]">
+          <CheckCircle2 className="w-3.5 h-3.5 text-[#5CE65C] shrink-0" aria-hidden="true" />
+          <span>{cap}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="pt-4 border-t border-[#233957]/70 flex items-center justify-between gap-2">
+    <div class="flex flex-wrap gap-1.5">
+      {industry.awsServices.slice(0, 3).map((svc) => (
+        <span class="px-2 py-0.5 rounded bg-[#020817] border border-[#233957] text-[11px] text-[#A8B4C9]">
+          {svc}
+        </span>
+      ))}
+    </div>
+
+    <a
+      href={`/industries/${industry.slug}/`}
+      class="inline-flex items-center gap-1 text-xs font-semibold text-[#FF9900] hover:text-white transition-colors shrink-0"
+    >
+      <span>Explore Solutions</span>
+      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+    </a>
+  </div>
+</article>
+

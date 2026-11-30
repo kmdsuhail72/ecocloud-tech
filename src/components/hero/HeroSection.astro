@@ -1,0 +1,116 @@
+---
+import { ArrowRight, Cloud, Server, ShieldCheck, GitBranch } from 'lucide-react';
+
+const platformIndicators = [
+  { label: 'AWS', icon: Cloud, color: 'text-[#FF9900]' },
+  { label: 'Azure', icon: Server, color: 'text-[#00C8FF]' },
+  { label: 'Microsoft 365', icon: ShieldCheck, color: 'text-[#20D975]' },
+  { label: 'DevOps', icon: GitBranch, color: 'text-[#76FF9B]' },
+];
+---
+
+<section class="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+  <div class="pointer-events-none absolute inset-0 bg-cloud-grid opacity-25" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-0 bg-radial-glow" aria-hidden="true"></div>
+
+  <div class="relative z-10 eco-container">
+    {/* 50% Left / 50% Right Desktop Layout */}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+      {/* LEFT — 50%: Large Headline, Description, CTAs, Badges */}
+      <div class="min-w-0 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-0.5 h-5 rounded-full bg-[var(--accent-primary)]" aria-hidden="true"></span>
+          <span class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[var(--accent-primary)]">
+            Your Cloud Transformation Partner
+          </span>
+        </div>
+
+        <h1
+          class="font-heading font-extrabold text-[var(--text-primary)] tracking-[-0.03em] leading-[1.06] max-w-[680px]"
+          style="font-size: clamp(2.5rem, 4.8vw, 4.75rem);"
+        >
+          Engineering the Future of{' '}
+          <span class="text-gradient-eco">Cloud.</span>
+        </h1>
+
+        <p class="text-lg sm:text-[19px] lg:text-[20px] text-[var(--text-secondary)] leading-relaxed max-w-[560px]">
+          Accelerate digital transformation with secure, scalable, and intelligent cloud solutions from EcoCloud Tech.
+        </p>
+
+        {/* Two Prominent CTAs */}
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+          <a
+            href="/solutions/"
+            class="btn-primary px-7 py-4 rounded-full text-sm sm:text-base inline-flex items-center justify-center gap-2 whitespace-nowrap"
+          >
+            <span>Explore Cloud Solutions</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+
+          <a
+            href="/contact/"
+            class="btn-secondary px-7 py-4 rounded-full text-sm sm:text-base inline-flex items-center justify-center whitespace-nowrap"
+          >
+            <span>Talk to Our Experts</span>
+          </a>
+        </div>
+
+        {/* Technology Badges */}
+        <div class="pt-2 flex flex-wrap items-center gap-2.5">
+          {platformIndicators.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[var(--glass-bg-secondary)] border border-[var(--border-theme)] text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+                <Icon className={`w-4 h-4 shrink-0 ${item.color}`} aria-hidden="true" />
+                <span>{item.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* RIGHT — 50%: Theme-Matched Bespoke 3D EcoCloud Image */}
+      <div class="min-w-0 flex items-center justify-center lg:justify-end">
+        <div class="relative w-full max-w-[660px] hero-image-wrap">
+          <img
+            src="/images/hero-cloud-dark.jpg"
+            alt="EcoCloud Tech sustainable 3D cloud infrastructure with compute, database, security, and analytics modules"
+            class="w-full h-auto object-contain select-none hero-img-dark"
+            loading="eager"
+          />
+          <img
+            src="/images/hero-cloud-light.jpg"
+            alt="EcoCloud Tech sustainable 3D cloud infrastructure with compute, database, security, and analytics modules"
+            class="w-full h-auto object-contain select-none hero-img-light"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-img-dark,
+  .hero-img-light {
+    -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 48%, transparent 96%);
+    mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 48%, transparent 96%);
+  }
+
+  :global(html.dark) .hero-img-dark {
+    display: block;
+    mix-blend-mode: screen;
+  }
+  :global(html.dark) .hero-img-light {
+    display: none;
+  }
+
+  :global(html.light) .hero-img-dark {
+    display: none;
+  }
+  :global(html.light) .hero-img-light {
+    display: block;
+    mix-blend-mode: multiply;
+    filter: brightness(1.04) contrast(1.03);
+  }
+</style>

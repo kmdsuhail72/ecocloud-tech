@@ -1,0 +1,9 @@
+---
+import IndustryDetailTemplate from '../../components/industries/IndustryDetailTemplate.astro';
+import { industrySolutions } from '../../content/industries';
+
+const industry = industrySolutions.find((i) => i.slug === 'automotive')!;
+---
+
+<IndustryDetailTemplate industry={industry} />
+

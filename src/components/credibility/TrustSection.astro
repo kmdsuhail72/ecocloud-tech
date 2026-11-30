@@ -1,0 +1,83 @@
+---
+import { credentialsConfig } from '../../config/credentials';
+import { ShieldCheck, Cloud, ArrowRightLeft, GitBranch, Coins, Activity } from 'lucide-react';
+
+const pillarIcons = [Cloud, ShieldCheck, ArrowRightLeft, GitBranch, Coins, Activity];
+---
+
+<section class="relative py-12 sm:py-16">
+  <div class="eco-container">
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-[#233957]/80">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#00C8FF] mb-1.5">
+            Engineering Foundation
+          </p>
+          <h2 class="font-heading text-xl sm:text-2xl font-bold text-white">
+            Built for Enterprise Reliability, Security, and Operational Discipline
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#A8B4C9] max-w-md">
+          Practical cloud consulting grounded in AWS Well-Architected principles and transparent engineering practices.
+        </p>
+      </div>
+
+      {/* 6 Service-Positioning Pillars */}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {credentialsConfig.engineeringPillars.map((pillar, idx) => {
+          const Icon = pillarIcons[idx % pillarIcons.length];
+          return (
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-[#020817]/55 border border-[#233957]/70 hover:border-[#00C8FF]/45 transition-colors">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-[#07152D] border border-[#233957] flex items-center justify-center text-[#00C8FF]">
+                <Icon className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 class="font-heading text-sm font-semibold text-white mb-1">{pillar.title}</h3>
+                <p class="text-xs text-[#A8B4C9] leading-relaxed">{pillar.description}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Conditional Verified Credentials Area (controlled in src/config/credentials.ts) */}
+      {(credentialsConfig.showPartnerCredentials ||
+        credentialsConfig.showCertifications ||
+        credentialsConfig.showClientLogos ||
+        credentialsConfig.showVerifiedMetrics) && (
+        <div class="mt-8 pt-6 border-t border-[#233957]/80 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {credentialsConfig.showPartnerCredentials && credentialsConfig.partnerCredentials.length > 0 && (
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[#FF9900] mb-3">
+                Verified Partner Programs
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                {credentialsConfig.partnerCredentials.map((badge) => (
+                  <span class="px-3 py-1.5 rounded-lg bg-[#07152D] border border-[#233957] text-xs text-white">
+                    {badge.label} — {badge.issuer}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {credentialsConfig.showCertifications && credentialsConfig.certifications.length > 0 && (
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[#5CE65C] mb-3">
+                Verified Certifications
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                {credentialsConfig.certifications.map((cert) => (
+                  <span class="px-3 py-1.5 rounded-lg bg-[#07152D] border border-[#233957] text-xs text-white">
+                    {cert.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+

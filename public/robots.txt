@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kmdsuhail72.github.io/ecocloud-tech/sitemap-index.xml

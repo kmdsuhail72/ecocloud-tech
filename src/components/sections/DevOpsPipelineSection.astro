@@ -1,0 +1,132 @@
+---
+import { Code2, Hammer, FlaskConical, ShieldAlert, Rocket, Activity, CheckCircle2 } from 'lucide-react';
+
+const pipelineSteps = [
+  {
+    name: 'Code',
+    icon: Code2,
+    color: '#00C8FF',
+    detail: 'Git branching, pull-request reviews, and Infrastructure as Code modules.',
+  },
+  {
+    name: 'Build',
+    icon: Hammer,
+    color: '#38BDF8',
+    detail: 'Immutable Docker container images and reproducible build artifacts.',
+  },
+  {
+    name: 'Test',
+    icon: FlaskConical,
+    color: '#A855F7',
+    detail: 'Automated unit, integration, and Terraform plan validation gates.',
+  },
+  {
+    name: 'Scan',
+    icon: ShieldAlert,
+    color: '#FF9900',
+    detail: 'SAST, dependency auditing, and container vulnerability scanning.',
+  },
+  {
+    name: 'Deploy',
+    icon: Rocket,
+    color: '#5CE65C',
+    detail: 'Blue/green or rolling releases to ECS, EKS, or serverless targets.',
+  },
+  {
+    name: 'Monitor',
+    icon: Activity,
+    color: '#00C8FF',
+    detail: 'Centralized logs, SLO dashboards, and automated rollback triggers.',
+  },
+];
+
+const devopsServices = [
+  'CI/CD Pipeline Development',
+  'GitHub Actions',
+  'GitLab CI/CD',
+  'Jenkins Integrations',
+  'Docker Containerization',
+  'Kubernetes Orchestration',
+  'Terraform Infrastructure as Code',
+  'AWS Infrastructure Automation',
+  'DevSecOps',
+  'GitOps',
+  'Monitoring & Observability',
+  'Platform Engineering',
+];
+
+const devopsOutcomes = [
+  'More repeatable releases',
+  'Lower deployment risk',
+  'Faster environment provisioning',
+  'Consistent infrastructure configuration',
+  'Improved operational visibility',
+];
+---
+
+<section class="relative py-16 sm:py-24 bg-[#07152D]/50 border-y border-[#233957]/60 overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#A855F7] mb-2">
+        DevOps & Automation
+      </p>
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-4">
+        Build Faster. Deploy Smarter. Operate Reliably.
+      </h2>
+      <p class="text-base text-[#A8B4C9]">
+        Standardize software delivery and infrastructure provisioning with automated pipelines, container orchestration, and integrated security checks.
+      </p>
+    </div>
+
+    {/* Interactive Pipeline Visualization: Code -> Build -> Test -> Scan -> Deploy -> Monitor */}
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 mb-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 relative">
+        {pipelineSteps.map((step, idx) => {
+          const Icon = step.icon;
+          return (
+            <div class="relative flex flex-col items-start p-4 rounded-2xl bg-[#020817]/75 border border-[#233957] hover:border-[#00C8FF]/60 transition-all group">
+              <div class="flex items-center justify-between w-full mb-3">
+                <div
+                  class="w-10 h-10 rounded-xl flex items-center justify-center border"
+                  style={`background: ${step.color}18; border-color: ${step.color}55; color: ${step.color};`}
+                >
+                  <Icon className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <span class="text-[11px] font-mono text-[#A8B4C9]">0{idx + 1}</span>
+              </div>
+              <h3 class="font-heading text-base font-bold text-white mb-1.5">{step.name}</h3>
+              <p class="text-xs text-[#A8B4C9] leading-relaxed">{step.detail}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    {/* Services & Outcomes Split */}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 glass-panel rounded-2xl p-6">
+        <h3 class="font-heading text-lg font-bold text-white mb-4">Engineering & Tooling Capabilities</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+          {devopsServices.map((svc) => (
+            <div class="px-3 py-2 rounded-xl bg-[#020817]/65 border border-[#233957]/80 text-xs font-medium text-[#E2E8F0]">
+              {svc}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 glass-panel rounded-2xl p-6">
+        <h3 class="font-heading text-lg font-bold text-white mb-4">Operational Outcomes</h3>
+        <ul class="space-y-3">
+          {devopsOutcomes.map((outcome) => (
+            <li class="flex items-center gap-2.5 text-sm text-[#E2E8F0]">
+              <CheckCircle2 className="w-4 h-4 text-[#5CE65C] shrink-0" aria-hidden="true" />
+              <span>{outcome}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+

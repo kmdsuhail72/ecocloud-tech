@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import IndustryHero from '../../components/industries/IndustryHero.astro';
+import IndustryGrid from '../../components/industries/IndustryGrid.astro';
+import { IndustryExplorer } from '../../components/industries/IndustryExplorer';
+import IndustryChallenges from '../../components/industries/IndustryChallenges.astro';
+import { IndustryArchitecture } from '../../components/industries/IndustryArchitecture';
+import IndustryBenefits from '../../components/industries/IndustryBenefits.astro';
+import { ArrowRight } from 'lucide-react';
+---
+
+<BaseLayout
+  title="Industry Cloud Solutions | EcoCloud Tech"
+  description="Industry-focused AWS cloud solutions for Manufacturing, Financial Services, Healthcare, Retail & E-commerce, Automotive, and Technology & SaaS."
+>
+  <IndustryHero />
+  <IndustryGrid />
+  <IndustryExplorer client:visible />
+  <IndustryChallenges />
+  <IndustryArchitecture client:visible />
+  <IndustryBenefits />
+
+  {/* Bottom Industry CTA */}
+  <section class="pb-10">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#FF9900] mb-1.5">
+            Tailored Architecture Review
+          </p>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-2">
+            Need a Cloud Roadmap for Your Sector?
+          </h2>
+          <p class="text-sm text-[#A8B4C9] max-w-xl">
+            Schedule a technical consultation to review your current workloads, security requirements, and modernization goals.
+          </p>
+        </div>
+        <a
+          href="/contact/"
+          class="btn-primary px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2 shrink-0"
+        >
+          <span>Discuss Your Cloud Requirements</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

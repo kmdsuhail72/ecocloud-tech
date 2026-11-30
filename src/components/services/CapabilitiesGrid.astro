@@ -1,0 +1,95 @@
+---
+import { cloudCapabilities } from '../../content/services';
+import {
+  ArrowUpRight,
+  Boxes,
+  Server,
+  Database,
+  BrainCircuit,
+  GitBranch,
+  ShieldCheck,
+  HardDriveDownload,
+  Headset,
+  Activity,
+  TrendingDown,
+  Leaf,
+  ArrowRight,
+} from 'lucide-react';
+
+const iconMap: Record<string, any> = {
+  ArrowUpRight,
+  Boxes,
+  Server,
+  Database,
+  BrainCircuit,
+  GitBranch,
+  ShieldCheck,
+  HardDriveDownload,
+  Headset,
+  Activity,
+  TrendingDown,
+  Leaf,
+};
+
+const accentMap: Record<string, { border: string; iconBg: string; iconText: string }> = {
+  blue: { border: 'hover:border-[#00C8FF]/60', iconBg: 'bg-[#00C8FF]/10 border-[#00C8FF]/30', iconText: 'text-[#00C8FF]' },
+  orange: { border: 'hover:border-[#FF9900]/60', iconBg: 'bg-[#FF9900]/10 border-[#FF9900]/30', iconText: 'text-[#FF9900]' },
+  purple: { border: 'hover:border-[#A855F7]/60', iconBg: 'bg-[#A855F7]/10 border-[#A855F7]/30', iconText: 'text-[#A855F7]' },
+  green: { border: 'hover:border-[#5CE65C]/60', iconBg: 'bg-[#5CE65C]/10 border-[#5CE65C]/30', iconText: 'text-[#5CE65C]' },
+};
+---
+
+<section class="relative py-16 sm:py-24">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#FF9900] mb-2">
+          Core Competencies
+        </p>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-3">
+          Our Cloud Capabilities
+        </h2>
+        <p class="text-base text-[#A8B4C9]">
+          Twelve specialized engineering practices designed to modernize infrastructure, automate delivery, and keep operations secure and cost-efficient.
+        </p>
+      </div>
+      <a
+        href="/cloud-services/"
+        class="btn-secondary px-5 py-2.5 rounded-xl text-sm inline-flex items-center gap-2 self-start md:self-auto"
+      >
+        <span>Explore AWS Services Catalog</span>
+        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      {cloudCapabilities.map((cap) => {
+        const Icon = iconMap[cap.icon] || Server;
+        const style = accentMap[cap.accent] || accentMap.blue;
+        return (
+          <article class={`card-enterprise rounded-2xl p-5 flex flex-col justify-between group ${style.border}`}>
+            <div>
+              <div class={`w-11 h-11 rounded-xl border flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-105 ${style.iconBg} ${style.iconText}`}>
+                <Icon className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h3 class="font-heading text-lg font-bold text-white mb-2">{cap.title}</h3>
+              <p class="text-sm text-[#A8B4C9] leading-relaxed mb-3">{cap.summary}</p>
+              <p class="text-xs text-[#94A3B8] bg-[#020817]/60 border border-[#233957]/60 rounded-lg p-2.5 mb-4">
+                {cap.technicalDetail}
+              </p>
+            </div>
+
+            <a
+              href={cap.href}
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00C8FF] hover:text-white transition-colors pt-2"
+            >
+              <span>Learn More</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+

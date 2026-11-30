@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | EcoCloud Tech"
+  description="Editable privacy policy template for EcoCloud Tech static corporate website."
+>
+  <section class="py-14 sm:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#00C8FF]">Legal Notice — Editable Template</p>
+      <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Privacy Policy</h1>
+      <p class="text-sm text-[#A8B4C9]">
+        Effective Date: [PLACEHOLDER — Insert verified effective date before launch]
+      </p>
+
+      <div class="glass-panel rounded-2xl p-6 sm:p-8 space-y-5 text-sm text-[#CBD5E1] leading-relaxed">
+        <p>
+          EcoCloud Tech respects your privacy. This editable policy outlines how contact inquiry information submitted through this website is handled.
+        </p>
+        <h2 class="font-heading text-lg font-bold text-white">1. Information You Provide</h2>
+        <p>
+          When you submit a consultation inquiry via our contact form or email, we collect the details you provide—such as your name, business email, company name, optional phone number, and project requirements—solely to respond to your request.
+        </p>
+        <h2 class="font-heading text-lg font-bold text-white">2. Static Site & Analytics</h2>
+        <p>
+          This website is served as static HTML and assets. If third-party form processors or privacy-focused analytics are enabled in production, update this section with the exact provider names and data retention periods.
+        </p>
+        <h2 class="font-heading text-lg font-bold text-white">3. Contact</h2>
+        <p>
+          For privacy questions or data deletion requests, contact us at{' '}
+          <a href={`mailto:${siteConfig.contact.email}`} class="text-[#00C8FF] underline">
+            {siteConfig.contact.email}
+          </a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

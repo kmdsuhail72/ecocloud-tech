@@ -1,0 +1,192 @@
+---
+import { siteConfig } from '../../config/site';
+import { EcoCloudLogo } from '../ui/EcoCloudLogo';
+
+const { contact, social, copyrightYear } = siteConfig;
+
+const socialEntries = [
+  { name: 'LinkedIn', href: social.linkedin },
+  { name: 'YouTube', href: social.youtube },
+  { name: 'GitHub', href: social.github },
+  { name: 'X', href: social.x },
+].filter((item) => Boolean(item.href));
+---
+
+<footer class="relative bg-[#020817] border-t border-[#233957] overflow-hidden mt-20">
+  {/* Subtle glowing bottom grid/wave accent */}
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-56 opacity-40"
+    style="background: radial-gradient(ellipse at 50% 100%, rgba(0, 200, 255, 0.18), rgba(168, 85, 247, 0.08) 45%, transparent 75%);"
+    aria-hidden="true"
+  ></div>
+  <div class="pointer-events-none absolute inset-0 bg-cloud-grid opacity-20" aria-hidden="true"></div>
+
+  <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+    {/* Top CTA Banner */}
+    <div class="glass-panel rounded-3xl p-6 sm:p-10 mb-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 relative overflow-hidden">
+      <div
+        class="pointer-events-none absolute -right-10 -top-10 w-64 h-64 rounded-full bg-[#00C8FF]/10 blur-3xl"
+        aria-hidden="true"
+      ></div>
+      <div class="flex items-start sm:items-center gap-5">
+        <div class="hidden sm:flex w-16 h-16 shrink-0 rounded-2xl bg-[#07152D] border border-[#233957] items-center justify-center shadow-lg">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path
+              d="M19 43h26a9 9 0 0 0 1.4-17.88A13 13 0 0 0 21.5 22.4 9.5 9.5 0 0 0 19 43Z"
+              fill="#00C8FF"
+              fill-opacity="0.16"
+              stroke="#00C8FF"
+              stroke-width="2.5"
+            />
+            <path d="M29 36c0-7.5 5.5-12.5 13-13-0.5 7.5-5.5 13-13 13Z" fill="#5CE65C" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#00C8FF] mb-1.5">
+            Ready to Modernize
+          </p>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-2">
+            Start Your Cloud Journey Today.
+          </h2>
+          <p class="text-sm sm:text-base text-[#A8B4C9] max-w-2xl">
+            Build a secure, scalable, and future-ready cloud foundation with EcoCloud Tech.
+          </p>
+        </div>
+      </div>
+
+      <a
+        href="/contact/"
+        class="btn-primary px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2 shrink-0"
+      >
+        <span>Talk to a Cloud Expert</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    {/* Footer Columns */}
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-8 pb-12 border-b border-[#233957]/80">
+      {/* Company */}
+      <div class="col-span-2 md:col-span-4 lg:col-span-1">
+        <a href="/" class="inline-block mb-3" aria-label="EcoCloud Tech Home">
+          <EcoCloudLogo showTagline compact />
+        </a>
+        <p class="text-xs text-[#A8B4C9] leading-relaxed mt-2">
+          Enterprise cloud consulting, AWS infrastructure engineering, DevOps automation, security, and managed operations.
+        </p>
+      </div>
+
+      {/* Quick Links */}
+      <div>
+        <h3 class="font-heading text-sm font-semibold text-white mb-3.5">Quick Links</h3>
+        <ul class="space-y-2 text-xs text-[#A8B4C9]">
+          <li><a href="/" class="hover:text-[#00C8FF] transition-colors">Home</a></li>
+          <li><a href="/solutions/" class="hover:text-[#00C8FF] transition-colors">Solutions</a></li>
+          <li><a href="/cloud-services/" class="hover:text-[#00C8FF] transition-colors">Cloud Services</a></li>
+          <li><a href="/technology-practices/" class="hover:text-[#00C8FF] transition-colors">Technology Practices</a></li>
+          <li><a href="/industries/" class="hover:text-[#00C8FF] transition-colors">Industries</a></li>
+          <li><a href="/customers/" class="hover:text-[#00C8FF] transition-colors">Customers</a></li>
+          <li><a href="/resources/" class="hover:text-[#00C8FF] transition-colors">Resources</a></li>
+          <li><a href="/about/" class="hover:text-[#00C8FF] transition-colors">About Us</a></li>
+          <li><a href="/contact/" class="hover:text-[#00C8FF] transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      {/* Cloud Services */}
+      <div>
+        <h3 class="font-heading text-sm font-semibold text-white mb-3.5">Cloud Services</h3>
+        <ul class="space-y-2 text-xs text-[#A8B4C9]">
+          <li><a href="/solutions/#core-solutions" class="hover:text-[#00C8FF] transition-colors">Cloud Migration</a></li>
+          <li><a href="/cloud-services/#compute" class="hover:text-[#00C8FF] transition-colors">Cloud Architecture</a></li>
+          <li><a href="/technology-practices/#devops" class="hover:text-[#00C8FF] transition-colors">DevOps</a></li>
+          <li><a href="/cloud-services/#security" class="hover:text-[#00C8FF] transition-colors">Security</a></li>
+          <li><a href="/cloud-services/#disaster-recovery" class="hover:text-[#00C8FF] transition-colors">Backup & DR</a></li>
+          <li><a href="/solutions/#business-enablers" class="hover:text-[#00C8FF] transition-colors">Managed Services</a></li>
+          <li><a href="/cloud-services/#data-ai" class="hover:text-[#00C8FF] transition-colors">Data & AI</a></li>
+        </ul>
+      </div>
+
+      {/* Solutions */}
+      <div>
+        <h3 class="font-heading text-sm font-semibold text-white mb-3.5">Solutions</h3>
+        <ul class="space-y-2 text-xs text-[#A8B4C9]">
+          <li><a href="/solutions/#core-solutions" class="hover:text-[#00C8FF] transition-colors">Application Modernization</a></li>
+          <li><a href="/solutions/#core-solutions" class="hover:text-[#00C8FF] transition-colors">Cost Optimization</a></li>
+          <li><a href="/solutions/#business-enablers" class="hover:text-[#00C8FF] transition-colors">Hybrid Cloud</a></li>
+          <li><a href="/solutions/#business-enablers" class="hover:text-[#00C8FF] transition-colors">Business Automation</a></li>
+          <li><a href="/solutions/#business-enablers" class="hover:text-[#00C8FF] transition-colors">Disaster Recovery</a></li>
+        </ul>
+      </div>
+
+      {/* Industries */}
+      <div>
+        <h3 class="font-heading text-sm font-semibold text-white mb-3.5">Industries</h3>
+        <ul class="space-y-2 text-xs text-[#A8B4C9]">
+          <li><a href="/industries/" class="hover:text-[#00C8FF] transition-colors">All Industries</a></li>
+          <li><a href="/industries/manufacturing/" class="hover:text-[#00C8FF] transition-colors">Manufacturing</a></li>
+          <li><a href="/industries/financial-services/" class="hover:text-[#00C8FF] transition-colors">Financial Services</a></li>
+          <li><a href="/industries/healthcare/" class="hover:text-[#00C8FF] transition-colors">Healthcare</a></li>
+          <li><a href="/industries/retail-ecommerce/" class="hover:text-[#00C8FF] transition-colors">Retail & E-commerce</a></li>
+          <li><a href="/industries/automotive/" class="hover:text-[#00C8FF] transition-colors">Automotive</a></li>
+          <li><a href="/industries/technology-saas/" class="hover:text-[#00C8FF] transition-colors">Technology & SaaS</a></li>
+        </ul>
+      </div>
+
+      {/* Resources */}
+      <div>
+        <h3 class="font-heading text-sm font-semibold text-white mb-3.5">Resources</h3>
+        <ul class="space-y-2 text-xs text-[#A8B4C9]">
+          <li><a href="/resources/#articles" class="hover:text-[#00C8FF] transition-colors">Articles</a></li>
+          <li><a href="/customers/#reference-architectures" class="hover:text-[#00C8FF] transition-colors">Case Studies</a></li>
+          <li><a href="/resources/#categories" class="hover:text-[#00C8FF] transition-colors">Guides</a></li>
+          <li><a href="/resources/#faq" class="hover:text-[#00C8FF] transition-colors">FAQs</a></li>
+        </ul>
+      </div>
+
+      {/* Contact */}
+      <div>
+        <h3 class="font-heading text-sm font-semibold text-white mb-3.5">Contact</h3>
+        <ul class="space-y-2 text-xs text-[#A8B4C9]">
+          {contact.email && (
+            <li>
+              <a href={`mailto:${contact.email}`} class="hover:text-[#00C8FF] transition-colors break-all">
+                {contact.email}
+              </a>
+            </li>
+          )}
+          {contact.phone && <li><span>{contact.phone}</span></li>}
+          {contact.officeLocation && <li><span>{contact.officeLocation}</span></li>}
+          <li>
+            <a href="/contact/" class="text-[#FF9900] hover:text-white font-medium transition-colors">
+              Open Contact Form →
+            </a>
+          </li>
+        </ul>
+
+        {socialEntries.length > 0 && (
+          <div class="mt-4 flex flex-wrap gap-2">
+            {socialEntries.map((item) => (
+              <a
+                href={item.href ?? '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs px-2.5 py-1 rounded-md border border-[#233957] text-[#A8B4C9] hover:text-white hover:border-[#00C8FF] transition-colors"
+              >
+                {item.name}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+
+    {/* Bottom Legal Bar */}
+    <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A8B4C9]">
+      <p>© {copyrightYear} EcoCloud Tech. All Rights Reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="/privacy-policy/" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="/terms/" class="hover:text-white transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+

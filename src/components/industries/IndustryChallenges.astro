@@ -1,0 +1,54 @@
+---
+import { ArrowRight } from 'lucide-react';
+
+const mappings = [
+  { challenge: 'Legacy infrastructure', solution: 'Cloud Migration' },
+  { challenge: 'Limited scalability', solution: 'Infrastructure Modernization' },
+  { challenge: 'Manual processes', solution: 'Automation & CI/CD' },
+  { challenge: 'Security risks', solution: 'Security Architecture' },
+  { challenge: 'Increasing operational costs', solution: 'Monitoring & FinOps' },
+  { challenge: 'Business continuity concerns', solution: 'Backup & Disaster Recovery' },
+  { challenge: 'Limited data visibility', solution: 'Data Analytics' },
+];
+---
+
+<section class="py-16 sm:py-24">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#A855F7] mb-2">
+        Challenge to Capability
+      </p>
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-3">
+        Connecting Business Challenges to Cloud Engineering
+      </h2>
+      <p class="text-base text-[#A8B4C9]">
+        Every architectural decision is mapped directly to an operational or business constraint.
+      </p>
+    </div>
+
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10">
+      <div class="hidden md:grid grid-cols-12 gap-4 pb-4 mb-4 border-b border-[#233957] text-xs font-semibold uppercase tracking-wider">
+        <div class="col-span-5 text-[#FF9900]">Business Challenges</div>
+        <div class="col-span-2 text-center text-[#A8B4C9]">Mapping</div>
+        <div class="col-span-5 text-[#5CE65C]">How EcoCloud Tech Helps</div>
+      </div>
+
+      <div class="space-y-3">
+        {mappings.map((row) => (
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center p-3.5 rounded-2xl bg-[#020817]/70 border border-[#233957]/80 hover:border-[#00C8FF]/50 transition-colors">
+            <div class="md:col-span-5 font-medium text-sm text-white">{row.challenge}</div>
+            <div class="md:col-span-2 flex items-center md:justify-center">
+              <div class="hidden md:flex items-center w-full gap-1">
+                <span class="h-[2px] flex-1 bg-gradient-to-r from-[#FF9900]/70 to-[#00C8FF]/80" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-[#00C8FF] shrink-0" aria-hidden="true" />
+              </div>
+              <span class="md:hidden text-xs text-[#00C8FF] font-semibold">→ Solved with</span>
+            </div>
+            <div class="md:col-span-5 font-semibold text-sm text-[#00C8FF]">{row.solution}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+

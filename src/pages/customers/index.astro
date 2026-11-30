@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { referenceArchitectures } from '../../content/caseStudies';
+import { credentialsConfig } from '../../config/credentials';
+import { ArrowRight, CheckCircle2, Layers } from 'lucide-react';
+---
+
+<BaseLayout
+  title="Customers & Reference Architectures | EcoCloud Tech"
+  description="Explore illustrative AWS reference architectures and example cloud solutions for backup, SAP workloads, web apps, data engineering, and DevOps."
+>
+  <section class="relative py-14 sm:py-20 overflow-hidden border-b border-[#233957]/60">
+    <div class="pointer-events-none absolute inset-0 bg-cloud-grid opacity-25" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-radial-glow" aria-hidden="true"></div>
+    <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#FF9900] mb-2.5">
+        Engineering in Practice
+      </p>
+      <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-white mb-4">
+        Cloud Solutions <span class="text-gradient-cloud">in Action.</span>
+      </h1>
+      <p class="text-base sm:text-lg text-[#A8B4C9] leading-relaxed">
+        Explore our reference architectures and example solutions illustrating how EcoCloud Tech designs resilient, secure, and automated cloud workloads.
+      </p>
+    </div>
+  </section>
+
+  {/* Conditional Verified Client Logos & Testimonials */}
+  {(credentialsConfig.showClientLogos || credentialsConfig.showTestimonials) && (
+    <section class="py-12 bg-[#07152D]/45 border-b border-[#233957]/60">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        {credentialsConfig.showClientLogos && credentialsConfig.clientLogos.length > 0 && (
+          <div class="mb-10">
+            <h2 class="text-xs font-semibold uppercase tracking-widest text-[#00C8FF] mb-4">
+              Verified Customer Organizations
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+              {credentialsConfig.clientLogos.map((logo) => (
+                <div class="glass-panel rounded-xl p-4 flex items-center justify-center">
+                  <img src={logo.logoPath} alt={logo.alt} class="max-h-10 w-auto" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {credentialsConfig.showTestimonials && credentialsConfig.testimonials.length > 0 && (
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {credentialsConfig.testimonials.map((t) => (
+              <blockquote class="glass-panel rounded-2xl p-6">
+                <p class="text-sm text-[#E2E8F0] italic mb-4">“{t.quote}”</p>
+                <footer class="text-xs text-[#A8B4C9]">
+                  <strong class="text-white">{t.author}</strong> — {t.role}, {t.company}
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {/* Reference Architectures */}
+  <section id="reference-architectures" class="py-14 sm:py-20">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      {referenceArchitectures.map((arch, idx) => (
+        <article id={arch.id} class="scroll-mt-28 glass-panel rounded-3xl p-6 sm:p-8 lg:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#233957]/80">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#00C8FF]/15 text-[#00C8FF] border border-[#00C8FF]/35">
+                {arch.label}
+              </span>
+              <span class="text-xs text-[#A8B4C9]">{arch.industry}</span>
+            </div>
+            <span class="text-xs font-mono text-[#A8B4C9]">PATTERN 0{idx + 1}</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-5">
+              <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white">{arch.title}</h2>
+              <p class="text-sm sm:text-base text-[#A8B4C9] leading-relaxed">{arch.summary}</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-[#020817]/70 border border-[#233957]">
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-[#FF9900] mb-2">
+                    Business Problem
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#E2E8F0] leading-relaxed">{arch.businessProblem}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#020817]/70 border border-[#233957]">
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-[#00C8FF] mb-2">
+                    Proposed Architecture
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#E2E8F0] leading-relaxed">{arch.proposedArchitecture}</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[#020817]/70 border border-[#233957]">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#A855F7] mb-2.5">
+                  Implementation Approach
+                </h3>
+                <ol class="space-y-2">
+                  {arch.implementationApproach.map((step, sIdx) => (
+                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#E2E8F0]">
+                      <span class="font-mono text-[#00C8FF] font-semibold">0{sIdx + 1}.</span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between gap-5">
+              {/* Architecture Flow Diagram Card */}
+              <div class="p-5 rounded-2xl bg-[#020817]/85 border border-[#233957]">
+                <div class="flex items-center gap-2 text-xs font-semibold text-[#00C8FF] mb-3">
+                  <Layers className="w-4 h-4" aria-hidden="true" />
+                  <span>Architecture Flow Overview</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                  {arch.awsServices.map((svc, sIdx) => (
+                    <>
+                      <span class="px-2.5 py-1.5 rounded-lg bg-[#14122B] border border-[#233957] text-xs font-medium text-white">
+                        {svc}
+                      </span>
+                      {sIdx < arch.awsServices.length - 1 && (
+                        <span class="text-[#00C8FF] text-xs" aria-hidden="true">→</span>
+                      )}
+                    </>
+                  ))}
+                </div>
+                <p class="text-[11px] text-[#94A3B8] italic">{arch.disclaimer}</p>
+              </div>
+
+              {/* Expected Benefits */}
+              <div class="p-5 rounded-2xl bg-[#020817]/70 border border-[#233957]">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#5CE65C] mb-3">
+                  Expected Business Benefits
+                </h3>
+                <ul class="space-y-2 mb-5">
+                  {arch.expectedBenefits.map((b) => (
+                    <li class="flex items-start gap-2 text-xs sm:text-sm text-[#E2E8F0]">
+                      <CheckCircle2 className="w-4 h-4 text-[#5CE65C] mt-0.5 shrink-0" aria-hidden="true" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={`/contact/?interest=${encodeURIComponent(arch.title)}`}
+                  class="btn-primary w-full py-2.5 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-1.5"
+                >
+                  <span>Request Architecture Review</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+

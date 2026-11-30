@@ -1,0 +1,143 @@
+---
+import {
+  Rocket,
+  Coins,
+  ShieldCheck,
+  Activity,
+  Cog,
+  TrendingUp,
+  Leaf,
+} from 'lucide-react';
+
+const impactItems = [
+  { label: 'Faster Deployment Cycles', icon: Rocket, color: 'text-[#00C8FF]' },
+  { label: 'Efficient Cloud Spending', icon: Coins, color: 'text-[#FF9900]' },
+  { label: 'Improved Reliability', icon: Activity, color: 'text-[#5CE65C]' },
+  { label: 'Stronger Security Posture', icon: ShieldCheck, color: 'text-[#5CE65C]' },
+  { label: 'Operational Automation', icon: Cog, color: 'text-[#A855F7]' },
+  { label: 'Better Scalability', icon: TrendingUp, color: 'text-[#00C8FF]' },
+  { label: 'Sustainability-Focused Engineering', icon: Leaf, color: 'text-[#5CE65C]' },
+];
+
+const advantageCards = [
+  {
+    title: 'Business-Aligned Architecture',
+    description: 'Cloud decisions guided by measurable business requirements rather than unnecessary complexity.',
+    accent: '#00C8FF',
+  },
+  {
+    title: 'Engineering-Driven Delivery',
+    description: 'A disciplined approach to implementation, automated testing, and operational handoff.',
+    accent: '#FF9900',
+  },
+  {
+    title: 'Security by Design',
+    description: 'Least-privilege access, encryption, and auditability incorporated into every architectural layer.',
+    accent: '#5CE65C',
+  },
+  {
+    title: 'Automation First',
+    description: 'Repeatable deployments and Infrastructure as Code to eliminate manual configuration drift.',
+    accent: '#A855F7',
+  },
+  {
+    title: 'Cost-Aware Engineering',
+    description: 'Practical performance and cost tradeoffs evaluated continuously from design to operations.',
+    accent: '#00C8FF',
+  },
+  {
+    title: 'Long-Term Optimization',
+    description: 'Designing cloud environments for continued improvement, sustainability, and adaptability.',
+    accent: '#5CE65C',
+  },
+];
+
+const implementationStages = [
+  { num: '01', title: 'Discover', desc: 'Understand the business environment.' },
+  { num: '02', title: 'Assess', desc: 'Review infrastructure, applications, security, and readiness.' },
+  { num: '03', title: 'Architect', desc: 'Develop the target solution design.' },
+  { num: '04', title: 'Implement', desc: 'Provision, configure, migrate, and test.' },
+  { num: '05', title: 'Validate', desc: 'Confirm technical and business acceptance criteria.' },
+  { num: '06', title: 'Operate & Improve', desc: 'Monitor, support, and optimize.' },
+];
+---
+
+{/* Business Impact Section */}
+<section class="relative py-14 sm:py-20 bg-[#07152D]/45 border-y border-[#233957]/60">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#5CE65C] mb-2">
+        Measurable Focus
+      </p>
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white">
+        Connecting Cloud Engineering to Business Impact
+      </h2>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3.5">
+      {impactItems.map((item) => {
+        const Icon = item.icon;
+        return (
+          <div class="glass-panel px-4 py-3 rounded-2xl flex items-center gap-2.5 text-sm font-medium text-white">
+            <Icon className={`w-4 h-4 ${item.color}`} aria-hidden="true" />
+            <span>{item.label}</span>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+{/* Why Choose EcoCloud Tech */}
+<section class="relative py-16 sm:py-24">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-12">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#FF9900] mb-2">
+        Why EcoCloud Tech
+      </p>
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-3">
+        The EcoCloud Advantage.
+      </h2>
+      <p class="text-base text-[#A8B4C9]">
+        Six engineering commitments that guide every architecture review, migration wave, and managed service engagement.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+      {advantageCards.map((card) => (
+        <div class="card-enterprise rounded-2xl p-6 relative overflow-hidden">
+          <div
+            class="w-10 h-1 rounded-full mb-4"
+            style={`background: ${card.accent};`}
+            aria-hidden="true"
+          />
+          <h3 class="font-heading text-lg font-bold text-white mb-2">{card.title}</h3>
+          <p class="text-sm text-[#A8B4C9] leading-relaxed">{card.description}</p>
+        </div>
+      ))}
+    </div>
+
+    {/* 6-Stage Cloud Implementation Process */}
+    <div class="glass-panel rounded-3xl p-6 sm:p-10">
+      <div class="mb-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#00C8FF] mb-1.5">
+          Delivery Methodology
+        </p>
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white">
+          Structured Cloud Implementation Process
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        {implementationStages.map((st) => (
+          <div class="p-4 rounded-2xl bg-[#020817]/75 border border-[#233957] hover:border-[#00C8FF]/60 transition-colors">
+            <span class="font-heading text-xs font-bold text-[#FF9900] tracking-wider">{st.num}</span>
+            <h3 class="font-heading text-base font-bold text-white mt-1 mb-1.5">{st.title}</h3>
+            <p class="text-xs text-[#A8B4C9] leading-relaxed">{st.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../config/site';
+import type { IndustrySolution } from '../../content/industries';
+import {
+  Factory,
+  Landmark,
+  HeartPulse,
+  ShoppingBag,
+  Car,
+  Code2,
+  ArrowRight,
+  CheckCircle2,
+  AlertTriangle,
+  HardDrive,
+  ShieldCheck,
+  Activity,
+  ChevronRight,
+} from 'lucide-react';
+
+interface Props {
+  industry: IndustrySolution;
+}
+
+const { industry } = Astro.props;
+
+const iconMap: Record<string, any> = {
+  Factory,
+  Landmark,
+  HeartPulse,
+  ShoppingBag,
+  Car,
+  Code2,
+};
+
+const Icon = iconMap[industry.icon] || Factory;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.domain },
+    { '@type': 'ListItem', position: 2, name: 'Industries', item: `${siteConfig.domain}/industries/` },
+    { '@type': 'ListItem', position: 3, name: industry.name, item: `${siteConfig.domain}/industries/${industry.slug}/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${industry.cardTitle} | EcoCloud Tech`}
+  description={industry.description}
+  canonicalPath={`/industries/${industry.slug}/`}
+  structuredData={[breadcrumbSchema]}
+>
+  {/* Hero with Breadcrumbs */}
+  <section class="relative py-12 sm:py-20 overflow-hidden border-b border-[#233957]/60">
+    <div class="pointer-events-none absolute inset-0 bg-cloud-grid opacity-25" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-radial-glow" aria-hidden="true"></div>
+
+    <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Navigable Breadcrumbs */}
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-1.5 text-xs text-[#A8B4C9]">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" aria-hidden="true" />
+        <a href="/industries/" class="hover:text-white transition-colors">Industries</a>
+        <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" aria-hidden="true" />
+        <span class="text-white font-medium">{industry.name}</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14122B]/90 border border-[#233957] text-xs font-semibold uppercase tracking-widest"
+            style={`color: ${industry.accentColor};`}
+          >
+            <span>{industry.name} Cloud Practice</span>
+          </div>
+
+          <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+            {industry.heroTitle}
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#A8B4C9] leading-relaxed max-w-2xl">
+            {industry.description}
+          </p>
+
+          {industry.complianceNote && (
+            <p class="text-xs text-[#94A3B8] border-l-2 border-[#5CE65C]/60 pl-3.5 py-1 max-w-2xl">
+              {industry.complianceNote}
+            </p>
+          )}
+
+          <div class="pt-2 flex flex-wrap gap-3.5">
+            <a
+              href={`/contact/?interest=${encodeURIComponent(industry.name)}`}
+              class="btn-primary px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2"
+            >
+              <span>Discuss Your Cloud Requirements</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href="/industries/"
+              class="btn-secondary px-5 py-3.5 rounded-xl text-sm inline-flex items-center gap-2"
+            >
+              <span>All Industries</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Industry Visual Summary Card */}
+        <div class="lg:col-span-5">
+          <div class="glass-panel rounded-3xl p-7 relative overflow-hidden">
+            <div
+              class="w-16 h-16 rounded-2xl flex items-center justify-center border mb-5"
+              style={`background: ${industry.accentColor}1A; border-color: ${industry.accentColor}55; color: ${industry.accentColor};`}
+            >
+              <Icon className="w-8 h-8" aria-hidden="true" />
+            </div>
+            <h2 class="font-heading text-lg font-bold text-white mb-2">Core AWS Technologies</h2>
+            <p class="text-xs text-[#A8B4C9] mb-4">{industry.tagline}</p>
+            <div class="flex flex-wrap gap-2">
+              {industry.awsServices.map((svc) => (
+                <span class="px-3 py-1.5 rounded-lg bg-[#020817]/80 border border-[#233957] text-xs font-medium text-white">
+                  {svc}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Challenges & How EcoCloud Tech Helps */}
+  <section class="py-14 sm:py-20">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#FF9900] mb-4">
+          <AlertTriangle className="w-4 h-4" aria-hidden="true" />
+          <span>Industry Challenges</span>
+        </div>
+        <h2 class="font-heading text-2xl font-bold text-white mb-5">
+          Operational & Infrastructure Pressures
+        </h2>
+        <ul class="space-y-3.5">
+          {industry.challenges.map((ch) => (
+            <li class="flex items-start gap-3 text-sm text-[#E2E8F0]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FF9900] mt-2 shrink-0" aria-hidden="true" />
+              <span>{ch}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#5CE65C] mb-4">
+          <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+          <span>How EcoCloud Tech Helps</span>
+        </div>
+        <h2 class="font-heading text-2xl font-bold text-white mb-4">
+          Cloud Engineering Approach
+        </h2>
+        <p class="text-sm text-[#A8B4C9] leading-relaxed mb-5">{industry.cloudApproach}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {industry.keyServices.map((svc) => (
+            <div class="px-3 py-2 rounded-xl bg-[#020817]/70 border border-[#233957] text-xs font-medium text-white">
+              {svc}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* AWS Reference Architecture */}
+  <section class="py-14 sm:py-20 bg-[#07152D]/45 border-y border-[#233957]/60">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#00C8FF] mb-2">
+          AWS Reference Architecture
+        </p>
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-2">
+          Illustrative {industry.name} Workload Topology
+        </h2>
+        <p class="text-sm text-[#A8B4C9]">{industry.architectureSummary}</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {industry.architectureFlow.map((node, idx) => (
+          <div class="p-4 rounded-2xl bg-[#020817]/85 border border-[#233957]">
+            <span class="text-[11px] font-mono text-[#FF9900]">0{idx + 1}</span>
+            <h3 class="font-heading text-sm font-bold text-white mt-1">{node.label}</h3>
+            <p class="text-xs text-[#A8B4C9] mt-1.5">{node.role}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-[#020817]/70 border border-[#233957]">
+          <p class="flex items-center gap-2 text-xs font-semibold text-[#00C8FF] mb-1">
+            <HardDrive className="w-4 h-4" aria-hidden="true" />
+            <span>Storage</span>
+          </p>
+          <p class="text-xs text-[#E2E8F0]">{industry.architectureSupporting.storage}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#020817]/70 border border-[#233957]">
+          <p class="flex items-center gap-2 text-xs font-semibold text-[#5CE65C] mb-1">
+            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+            <span>Security</span>
+          </p>
+          <p class="text-xs text-[#E2E8F0]">{industry.architectureSupporting.security}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#020817]/70 border border-[#233957]">
+          <p class="flex items-center gap-2 text-xs font-semibold text-[#A855F7] mb-1">
+            <Activity className="w-4 h-4" aria-hidden="true" />
+            <span>Monitoring</span>
+          </p>
+          <p class="text-xs text-[#E2E8F0]">{industry.architectureSupporting.monitoring}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Business Use Cases & Expected Benefits */}
+  <section class="py-14 sm:py-20">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div>
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-6">
+          Practical Business Use Cases
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {industry.useCases.map((uc) => (
+            <div class="card-enterprise rounded-2xl p-6">
+              <h3 class="font-heading text-lg font-bold text-white mb-2">{uc.title}</h3>
+              <p class="text-sm text-[#A8B4C9] leading-relaxed">{uc.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+        <h2 class="font-heading text-xl sm:text-2xl font-bold text-white mb-4">Expected Benefits</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {industry.expectedBenefits.map((bn) => (
+            <div class="flex items-start gap-2.5 text-sm text-[#E2E8F0]">
+              <CheckCircle2 className="w-4 h-4 text-[#5CE65C] mt-0.5 shrink-0" aria-hidden="true" />
+              <span>{bn}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQs */}
+  <section class="py-14 sm:py-20 bg-[#07152D]/45 border-t border-[#233957]/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-8">
+        {industry.name} Cloud FAQs
+      </h2>
+      <div class="space-y-4">
+        {industry.faqs.map((faq) => (
+          <details class="glass-panel rounded-2xl p-5 group">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-heading text-base font-semibold text-white">
+              <span>{faq.question}</span>
+              <span class="text-[#00C8FF] text-lg font-bold group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-[#233957]/70 text-sm text-[#A8B4C9] leading-relaxed">
+              {faq.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href={`/contact/?interest=${encodeURIComponent(industry.name)}`}
+          class="btn-primary px-7 py-4 rounded-xl text-sm sm:text-base inline-flex items-center gap-2"
+        >
+          <span>Discuss Your Cloud Requirements</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

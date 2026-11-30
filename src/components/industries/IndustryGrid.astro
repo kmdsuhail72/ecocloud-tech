@@ -1,0 +1,27 @@
+---
+import { industrySolutions } from '../../content/industries';
+import IndustryCard from './IndustryCard.astro';
+---
+
+<section id="industries-portfolio" class="py-16 sm:py-24 scroll-mt-24">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-12">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#00C8FF] mb-2">
+        Industries We Serve
+      </p>
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-3">
+        Tailored AWS Cloud Engineering Across Six Core Sectors
+      </h2>
+      <p class="text-base text-[#A8B4C9]">
+        Select an industry to explore business challenges, recommended AWS technologies, reference architectures, and dedicated solution guides.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {industrySolutions.map((ind) => (
+        <IndustryCard industry={ind} />
+      ))}
+    </div>
+  </div>
+</section>
+
