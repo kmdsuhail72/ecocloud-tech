@@ -5,7 +5,7 @@ const securityTopics = [
   'Identity and Access Management',
   'Least-Privilege Access',
   'Network Segmentation',
-  'Encryption',
+  'Encryption at Rest & in Transit',
   'Security Monitoring',
   'Vulnerability Management',
   'Logging and Auditing',
@@ -15,91 +15,36 @@ const securityTopics = [
 ];
 ---
 
-<section class="relative py-16 sm:py-24">
-  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      {/* Left: 3D-Inspired Shield & Network Grid Visual */}
-      <div class="lg:col-span-5">
-        <div class="relative glass-panel rounded-3xl p-8 flex flex-col items-center justify-center min-h-[340px] overflow-hidden">
-          <div class="absolute inset-0 bg-cloud-grid opacity-35" aria-hidden="true"></div>
-          <div
-            class="absolute w-56 h-56 rounded-full blur-3xl opacity-30"
-            style="background: radial-gradient(circle, #5CE65C 0%, #00C8FF 50%, #A855F7 100%);"
-            aria-hidden="true"
-          ></div>
-
-          <svg viewBox="0 0 260 240" class="relative w-64 h-auto" fill="none" aria-label="Cloud security shield above network grid">
-            <ellipse cx="130" cy="198" rx="95" ry="18" fill="#020817" stroke="#00C8FF" stroke-opacity="0.45" stroke-width="1.5" />
-            <ellipse cx="130" cy="198" rx="64" ry="11" stroke="#5CE65C" stroke-opacity="0.45" stroke-dasharray="4 4" />
-            {/* Connected security nodes */}
-            <circle cx="42" cy="86" r="10" fill="#14122B" stroke="#00C8FF" stroke-width="2" />
-            <circle cx="218" cy="86" r="10" fill="#14122B" stroke="#A855F7" stroke-width="2" />
-            <circle cx="52" cy="154" r="9" fill="#14122B" stroke="#5CE65C" stroke-width="2" />
-            <circle cx="208" cy="154" r="9" fill="#14122B" stroke="#00C8FF" stroke-width="2" />
-            <line x1="52" y1="88" x2="90" y2="102" stroke="#00C8FF" stroke-opacity="0.45" stroke-dasharray="3 3" />
-            <line x1="208" y1="88" x2="170" y2="102" stroke="#A855F7" stroke-opacity="0.45" stroke-dasharray="3 3" />
-            <line x1="61" y1="152" x2="96" y2="140" stroke="#5CE65C" stroke-opacity="0.45" stroke-dasharray="3 3" />
-            <line x1="199" y1="152" x2="164" y2="140" stroke="#00C8FF" stroke-opacity="0.45" stroke-dasharray="3 3" />
-            {/* Central Shield */}
-            <path
-              d="M130 34L182 56V108C182 142 159 170 130 182C101 170 78 142 78 108V56L130 34Z"
-              fill="url(#secShieldFill)"
-              fill-opacity="0.22"
-              stroke="url(#secShieldStroke)"
-              stroke-width="2.5"
-            />
-            <path
-              d="M114 108L125 119L148 94"
-              stroke="#5CE65C"
-              stroke-width="4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <defs>
-              <linearGradient id="secShieldFill" x1="78" y1="34" x2="182" y2="182" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#00C8FF" />
-                <stop offset="0.5" stop-color="#5CE65C" />
-                <stop offset="1" stop-color="#A855F7" />
-              </linearGradient>
-              <linearGradient id="secShieldStroke" x1="78" y1="34" x2="182" y2="182" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#00C8FF" />
-                <stop offset="0.55" stop-color="#5CE65C" />
-                <stop offset="1" stop-color="#A855F7" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-      </div>
-
-      {/* Right: Security & Compliance Topics */}
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#5CE65C]">
+<section class="py-16 sm:py-24">
+  <div class="eco-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-5 space-y-4">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
           <ShieldCheck className="w-4 h-4" aria-hidden="true" />
           <span>Security & Governance</span>
         </div>
 
-        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white">
+        <h2 class="heading-section font-heading font-bold text-[var(--text-primary)]">
           Security-First Cloud Architecture Across Every Layer
         </h2>
 
-        <p class="text-base text-[#A8B4C9] leading-relaxed">
+        <p class="text-base text-[var(--text-secondary)] leading-relaxed">
           We embed identity governance, network isolation, cryptographic controls, and continuous posture visibility into your cloud foundation from initial design through daily operations.
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          {securityTopics.map((topic) => (
-            <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#07152D]/85 border border-[#233957] text-sm text-[#E2E8F0]">
-              <Lock className="w-4 h-4 text-[#00C8FF] shrink-0" aria-hidden="true" />
-              <span>{topic}</span>
-            </div>
-          ))}
-        </div>
-
-        <p class="text-xs text-[#94A3B8] border-l-2 border-[#5CE65C]/60 pl-3.5 py-1">
-          Note: Security controls and compliance readiness depend on each customer’s specific architecture, regulatory requirements, shared responsibility boundaries, and ongoing operational implementation.
+        <p class="text-xs text-[var(--text-secondary)] border-l-2 border-[var(--accent-primary)] pl-3.5 py-1">
+          Security controls and compliance readiness depend on each customer’s architecture, regulatory requirements, shared responsibility boundaries, and ongoing operational implementation.
         </p>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {securityTopics.map((topic) => (
+          <div class="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-theme)] text-sm font-medium text-[var(--text-primary)]">
+            <Lock className="w-4 h-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
+            <span>{topic}</span>
+          </div>
+        ))}
       </div>
     </div>
   </div>
 </section>
-

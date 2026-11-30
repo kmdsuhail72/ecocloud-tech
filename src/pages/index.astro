@@ -8,8 +8,8 @@ import { InteractiveArchitectureDiagrams } from '../components/architecture/Inte
 import DevOpsPipelineSection from '../components/sections/DevOpsPipelineSection.astro';
 import SecuritySection from '../components/sections/SecuritySection.astro';
 import FinOpsSection from '../components/sections/FinOpsSection.astro';
-import CaseStudiesPreview from '../components/case-studies/CaseStudiesPreview.astro';
 import HomepageIndustriesSection from '../components/industries/HomepageIndustriesSection.astro';
+import CaseStudiesPreview from '../components/case-studies/CaseStudiesPreview.astro';
 import BusinessImpactAndAdvantage from '../components/sections/BusinessImpactAndAdvantage.astro';
 ---
 
@@ -17,34 +17,15 @@ import BusinessImpactAndAdvantage from '../components/sections/BusinessImpactAnd
   title="EcoCloud Tech | AWS Cloud Services, Migration, DevOps & Modernization"
   description="Explore cloud migration, AWS infrastructure, DevOps automation, security, cost optimization, and managed cloud services with EcoCloud Tech."
 >
-  {/* Whole-Homepage Full-Width Cover Background (Left to Right, subtle opacity) */}
-  <div class="relative w-full overflow-x-clip">
-    <div class="pointer-events-none fixed inset-0 w-screen h-screen z-0 overflow-hidden dark-only-cover" aria-hidden="true">
-      <img
-        src="/images/hero-cloud-cover.jpg"
-        alt=""
-        class="w-full h-full min-w-full object-cover object-center opacity-20"
-        loading="eager"
-      />
-      <div
-        class="absolute inset-0"
-        style="background: linear-gradient(90deg, rgba(3, 11, 7, 0.88) 0%, rgba(3, 11, 7, 0.68) 55%, rgba(3, 11, 7, 0.56) 100%), linear-gradient(180deg, rgba(3, 11, 7, 0.45) 0%, rgba(3, 11, 7, 0.86) 75%, rgba(3, 11, 7, 0.96) 100%);"
-      ></div>
-    </div>
-
-    <div class="relative z-10">
-      <HeroSection />
-      <TrustSection />
-      <ServiceLifecycle />
-      <CloudEcosystemShowcase client:visible />
-      <InteractiveArchitectureDiagrams client:visible />
-      <DevOpsPipelineSection />
-      <SecuritySection />
-      <FinOpsSection />
-      <HomepageIndustriesSection />
-      <CaseStudiesPreview />
-      <BusinessImpactAndAdvantage />
-    </div>
-  </div>
+  <HeroSection />
+  <TrustSection />
+  <ServiceLifecycle />
+  <CloudEcosystemShowcase client:visible />
+  <InteractiveArchitectureDiagrams client:visible />
+  <DevOpsPipelineSection />
+  <SecuritySection />
+  <FinOpsSection />
+  <HomepageIndustriesSection />
+  <CaseStudiesPreview />
+  <BusinessImpactAndAdvantage />
 </BaseLayout>
-

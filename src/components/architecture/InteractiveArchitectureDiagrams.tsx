@@ -99,18 +99,18 @@ export const InteractiveArchitectureDiagrams: React.FC = () => {
   const activeNode = current.nodes.find((n) => n.id === activeNodeId) || current.nodes[0];
 
   return (
-    <section className="py-16 sm:py-24 bg-[#071127]/45 border-y border-[#1E324D]/70">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 sm:py-24 border-b border-[var(--border-theme)]">
+      <div className="eco-container">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#9561FF] mb-2">
-              Interactive Architecture Diagrams
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)] mb-2">
+              Reference Blueprints
             </p>
-            <h2 className="heading-section font-heading font-bold text-[#F5F9FF] mb-3">
+            <h2 className="heading-section font-heading font-bold text-[var(--text-primary)] mb-3">
               How EcoCloud Tech Architectures Work
             </h2>
-            <p className="text-base text-[#A7B7CC]">
-              Switch between reference blueprints and select any node to inspect its role in the end-to-end flow.
+            <p className="text-base text-[var(--text-secondary)]">
+              Switch between architecture blueprints and select any stage to inspect its role in the end-to-end flow.
             </p>
           </div>
 
@@ -120,10 +120,10 @@ export const InteractiveArchitectureDiagrams: React.FC = () => {
                 key={p.id}
                 type="button"
                 onClick={() => handleSelectPattern(p.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors border ${
                   p.id === activePatternId
-                    ? 'bg-[#00C8FF] text-[#030712]'
-                    : 'bg-[#030712]/80 border border-[#1E324D] text-[#A7B7CC] hover:text-[#F5F9FF] hover:border-[#00C8FF]/60'
+                    ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                    : 'bg-[var(--bg-secondary)] border-[var(--border-theme)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {p.title}
@@ -132,18 +132,17 @@ export const InteractiveArchitectureDiagrams: React.FC = () => {
           </div>
         </div>
 
-        <div className="surface-card-elevated rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#1E324D]">
+        <div className="rounded-2xl border border-[var(--border-theme)] bg-[var(--bg-secondary)] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-theme)]">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#FF9900]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
                 {current.category}
               </span>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#F5F9FF]">{current.title}</h3>
+              <h3 className="font-heading text-xl font-bold text-[var(--text-primary)]">{current.title}</h3>
             </div>
-            <p className="text-xs sm:text-sm text-[#A7B7CC] max-w-md">{current.summary}</p>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md">{current.summary}</p>
           </div>
 
-          {/* Interactive Node Flow */}
           <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
             {current.nodes.map((node, idx) => {
               const selected = node.id === activeNode.id;
@@ -153,19 +152,19 @@ export const InteractiveArchitectureDiagrams: React.FC = () => {
                     type="button"
                     onClick={() => setActiveNodeId(node.id)}
                     onMouseEnter={() => setActiveNodeId(node.id)}
-                    className={`flex-1 p-4 rounded-2xl text-left border transition-all ${
+                    className={`flex-1 p-4 rounded-xl text-left border transition-colors ${
                       selected
-                        ? 'bg-[#14122B] border-[#00C8FF] shadow-[0_0_24px_-6px_rgba(0,200,255,0.45)] -translate-y-0.5'
-                        : 'bg-[#030712]/80 border-[#1E324D] hover:border-[#00C8FF]/50'
+                        ? 'bg-[var(--bg-main)] border-[var(--accent-primary)]'
+                        : 'bg-[var(--bg-main)]/70 border-[var(--border-theme)] hover:border-[var(--accent-primary)]/60'
                     }`}
                   >
-                    <span className="text-[11px] font-mono text-[#FF9900]">0{idx + 1}</span>
-                    <p className="font-heading text-sm font-bold text-[#F5F9FF] mt-0.5">{node.label}</p>
-                    <p className="text-xs text-[#A7B7CC] mt-1">{node.sub}</p>
+                    <span className="text-[11px] font-mono text-[var(--accent-primary)]">0{idx + 1}</span>
+                    <p className="font-heading text-sm font-bold text-[var(--text-primary)] mt-0.5">{node.label}</p>
+                    <p className="text-xs text-[var(--text-secondary)] mt-1">{node.sub}</p>
                   </button>
                   {idx < current.nodes.length - 1 && (
                     <ArrowRight
-                      className="hidden lg:block w-4 h-4 text-[#00C8FF] shrink-0"
+                      className="hidden lg:block w-4 h-4 text-[var(--text-secondary)] shrink-0"
                       aria-hidden="true"
                     />
                   )}
@@ -174,11 +173,10 @@ export const InteractiveArchitectureDiagrams: React.FC = () => {
             })}
           </div>
 
-          {/* Selected Node Tooltip / Explanation */}
-          <div className="p-4 rounded-2xl bg-[#030712]/85 border border-[#1E324D] flex items-start gap-3">
-            <Info className="w-4 h-4 text-[#00C8FF] shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="text-xs sm:text-sm text-[#A7B7CC]">
-              <strong className="text-[#F5F9FF]">{activeNode.label}:</strong> {activeNode.tooltip}
+          <div className="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-theme)] flex items-start gap-3">
+            <Info className="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="text-xs sm:text-sm text-[var(--text-secondary)]">
+              <strong className="text-[var(--text-primary)]">{activeNode.label}:</strong> {activeNode.tooltip}
             </div>
           </div>
         </div>
@@ -186,4 +184,3 @@ export const InteractiveArchitectureDiagrams: React.FC = () => {
     </section>
   );
 };
-
