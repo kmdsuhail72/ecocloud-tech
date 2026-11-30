@@ -13,14 +13,14 @@ export interface SocialLinks {
 }
 
 export const siteConfig = {
-  brandName: 'EcoCloud Tech',
+  brandName: 'Ecocloud Tech',
   positioning: 'Your Cloud Transformation Partner.',
   tagline: 'Sustainable Cloud. Real Business Impact.',
   primaryHeadline: 'Accelerate Business Transformation with Intelligent Cloud Solutions.',
   domain: 'https://kmdsuhail72.github.io/ecocloud-tech',
-  defaultTitle: 'EcoCloud Tech | AWS Cloud Services, Migration, DevOps & Modernization',
+  defaultTitle: 'Ecocloud Tech | AWS Cloud Services, Migration, DevOps & Modernization',
   defaultDescription:
-    'Explore cloud migration, AWS infrastructure, DevOps automation, security, cost optimization, and managed cloud services with EcoCloud Tech.',
+    'Explore cloud migration, AWS infrastructure, DevOps automation, security, cost optimization, and managed cloud services with Ecocloud Tech.',
   copyrightYear: 2026,
 
   /**

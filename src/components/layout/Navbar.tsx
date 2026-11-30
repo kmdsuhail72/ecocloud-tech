@@ -148,7 +148,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath }) => {
             <a
               href={withBase('/')}
               className="shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
-              aria-label="EcoCloud Home"
+              aria-label="Ecocloud Home"
             >
               <EcoCloudLogo compact shortName />
             </a>

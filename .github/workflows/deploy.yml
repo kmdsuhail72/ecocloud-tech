@@ -1,4 +1,4 @@
-name: Deploy EcoCloud Tech to GitHub Pages
+name: Deploy Ecocloud Tech to GitHub Pages
 
 on:
   push:

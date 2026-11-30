@@ -2,7 +2,7 @@
   "name": "ecocloud-tech",
   "type": "module",
   "version": "1.0.0",
-  "description": "EcoCloud Tech — Enterprise Cloud Services, AWS Architecture, DevOps & Modernization",
+  "description": "Ecocloud Tech — Enterprise Cloud Services, AWS Architecture, DevOps & Modernization",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

@@ -1,6 +1,6 @@
-# EcoCloud Tech — Enterprise Cloud Services Website
+# Ecocloud Tech — Enterprise Cloud Services Website
 
-A static, production-ready corporate website for **EcoCloud Tech**, built with **Astro**, **React**, **TypeScript**, **Tailwind CSS**, and **Three.js / React Three Fiber**.
+A static, production-ready corporate website for **Ecocloud Tech**, built with **Astro**, **React**, **TypeScript**, **Tailwind CSS**, and **Three.js / React Three Fiber**.
 
 ## Tech Stack
 

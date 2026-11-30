@@ -243,12 +243,12 @@ export interface FaqItem {
 
 export const resourceFaqs: FaqItem[] = [
   {
-    question: 'What is EcoCloud Tech’s primary cloud focus?',
+    question: 'What is Ecocloud Tech’s primary cloud focus?',
     answer:
       'Our primary engineering focus is Amazon Web Services (AWS), covering infrastructure architecture, cloud migration, DevOps automation, security, FinOps, and managed operations. We also support Microsoft Azure, Google Cloud, and hybrid cloud environments where customer requirements call for multi-cloud delivery.',
   },
   {
-    question: 'How does EcoCloud Tech approach cloud security and compliance?',
+    question: 'How does Ecocloud Tech approach cloud security and compliance?',
     answer:
       'We design architectures around least-privilege IAM, network segmentation, encryption at rest and in transit, and centralized audit logging. Because security and regulatory compliance depend on each organization’s shared responsibility model, governance, and implementation scope, we tailor controls to your specific workload requirements.',
   },

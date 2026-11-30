@@ -211,7 +211,7 @@ export const industrySolutions: IndustrySolution[] = [
     ],
     faqs: [
       {
-        question: 'Does EcoCloud Tech guarantee regulatory compliance?',
+        question: 'Does Ecocloud Tech guarantee regulatory compliance?',
         answer:
           'No cloud provider or consulting partner can guarantee compliance in isolation. We design technical controls—such as encryption, IAM boundaries, and audit logging—that support your organization’s broader governance and compliance program.',
       },

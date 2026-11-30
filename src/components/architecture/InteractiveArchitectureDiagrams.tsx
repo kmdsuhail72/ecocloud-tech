@@ -107,7 +107,7 @@ export const InteractiveArchitectureDiagrams: React.FC = () => {
               Reference Blueprints
             </p>
             <h2 className="heading-section font-heading font-bold text-[var(--text-primary)] mb-3">
-              How EcoCloud Tech Architectures Work
+              How Ecocloud Tech Architectures Work
             </h2>
             <p className="text-base text-[var(--text-secondary)]">
               Switch between architecture blueprints and select any stage to inspect its role in the end-to-end flow.

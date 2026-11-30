@@ -7,7 +7,7 @@ export const CloudFallback: React.FC = () => {
         viewBox="0 0 380 280"
         className="relative w-72 sm:w-96 h-auto"
         fill="none"
-        aria-label="EcoCloud Tech multi-tier cloud infrastructure illustration"
+        aria-label="Ecocloud Tech multi-tier cloud infrastructure illustration"
       >
         <ellipse cx="190" cy="226" rx="135" ry="22" fill="#030712" fillOpacity="0.6" stroke="#FF9900" strokeOpacity="0.75" strokeWidth="2" />
         <ellipse cx="190" cy="196" rx="108" ry="18" fill="#071127" fillOpacity="0.6" stroke="#9561FF" strokeOpacity="0.7" strokeWidth="1.8" />

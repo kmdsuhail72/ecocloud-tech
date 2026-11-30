@@ -56,7 +56,7 @@ const milestones: Milestone[] = [
     label: 'Today',
     title: 'Broader Technology & Multi-Cloud Consulting',
     summary:
-      'Today, EcoCloud Tech delivers end-to-end consulting across AWS, Azure, Microsoft 365, Google Cloud, DevOps automation, Data & AI, and FinOps.',
+      'Today, Ecocloud Tech delivers end-to-end consulting across AWS, Azure, Microsoft 365, Google Cloud, DevOps automation, Data & AI, and FinOps.',
     highlights: [
       'DevOps CI/CD, Kubernetes & Infrastructure as Code',
       'Cost-aware, sustainable cloud engineering',

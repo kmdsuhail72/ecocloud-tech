@@ -61,7 +61,7 @@ export const ContactForm: React.FC = () => {
     // open a pre-populated mailto draft rather than faking an API submission.
     if (!endpoint) {
       const targetEmail = siteConfig.contact.email || 'contact@ecocloudtech.example';
-      const subject = encodeURIComponent(`[EcoCloud Tech Inquiry] ${interest} — ${company}`);
+      const subject = encodeURIComponent(`[Ecocloud Tech Inquiry] ${interest} — ${company}`);
       const body = encodeURIComponent(
         `Full Name: ${fullName}\nBusiness Email: ${email}\nCompany: ${company}\nPhone: ${phone || 'Not provided'}\nService Interest: ${interest}\n\nProject Requirements:\n${requirements}`
       );
@@ -125,7 +125,7 @@ export const ContactForm: React.FC = () => {
       {status === 'success' && (
         <div role="status" className="p-4 rounded-xl bg-[#5CE65C]/15 border border-[#5CE65C]/40 text-sm text-[#E2E8F0] flex items-start gap-2.5">
           <CheckCircle2 className="w-5 h-5 text-[#5CE65C] shrink-0 mt-0.5" aria-hidden="true" />
-          <span>Thank you. Your inquiry has been received by the EcoCloud Tech team.</span>
+          <span>Thank you. Your inquiry has been received by the Ecocloud Tech team.</span>
         </div>
       )}
 
@@ -248,7 +248,7 @@ export const ContactForm: React.FC = () => {
           className="mt-1 h-4 w-4 rounded border-[#233957] bg-[#020817] text-[#FF9900] focus:ring-[#00C8FF]"
         />
         <label htmlFor="consent" className="text-xs text-[#A8B4C9] leading-relaxed">
-          I agree to allow EcoCloud Tech to use the submitted details to respond to my cloud consultation inquiry in accordance with the{' '}
+          I agree to allow Ecocloud Tech to use the submitted details to respond to my cloud consultation inquiry in accordance with the{' '}
           <a href={withBase('/privacy-policy/')} className="text-[#00C8FF] underline hover:text-white">
             Privacy Policy
           </a>

@@ -55,7 +55,7 @@ export const EcoCloudLogo: React.FC<EcoCloudLogoProps> = ({
       </svg>
       <span className="flex flex-col leading-tight">
         <span className="font-heading text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)]">
-          Eco<span className="text-[var(--accent-primary)]">Cloud</span>
+          Eco<span className="text-[var(--accent-primary)]">cloud</span>
           {!shortName && (
             <>
               {' '}
