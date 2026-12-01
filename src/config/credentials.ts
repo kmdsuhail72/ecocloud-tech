@@ -12,6 +12,8 @@ export interface VerifiedBadge {
   domain: string;
   issuer: string;
   verificationNote: string;
+  image: string;
+  compactPadding?: boolean;
 }
 
 export interface ClientLogoItem {
@@ -50,6 +52,7 @@ export const credentialsConfig = {
       domain: 'AI & Machine Learning',
       issuer: 'Amazon Web Services',
       verificationNote: 'Validated AI/ML and generative AI concepts on AWS.',
+      image: '/images/certifications/aws-ai-practitioner.png',
     },
     {
       label: 'AWS Certified Developer – Associate',
@@ -57,6 +60,8 @@ export const credentialsConfig = {
       domain: 'Application Development',
       issuer: 'Amazon Web Services',
       verificationNote: 'Developing, deploying, and debugging cloud-native AWS applications.',
+      image: '/images/certifications/aws-developer-associate.png',
+      compactPadding: true,
     },
     {
       label: 'AWS Certified Solutions Architect – Associate',
@@ -64,6 +69,7 @@ export const credentialsConfig = {
       domain: 'Cloud Architecture',
       issuer: 'Amazon Web Services',
       verificationNote: 'Designing secure, resilient, high-performing AWS architectures.',
+      image: '/images/certifications/aws-solutions-architect-associate.png',
     },
     {
       label: 'AWS Certified Solutions Architect – Professional',
@@ -71,6 +77,7 @@ export const credentialsConfig = {
       domain: 'Enterprise Architecture',
       issuer: 'Amazon Web Services',
       verificationNote: 'Complex multi-account, hybrid, and enterprise-scale AWS design.',
+      image: '/images/certifications/aws-solutions-architect-professional.png',
     },
     {
       label: 'AWS Certified Security – Specialty',
@@ -78,6 +85,7 @@ export const credentialsConfig = {
       domain: 'Security & Governance',
       issuer: 'Amazon Web Services',
       verificationNote: 'Specialized IAM, cryptography, incident response, and security controls.',
+      image: '/images/certifications/aws-security-specialty.png',
     },
   ] as VerifiedBadge[],
   clientLogos: [] as ClientLogoItem[],

@@ -1,6 +1,6 @@
 ---
 import { credentialsConfig } from '../../config/credentials';
-import { ShieldCheck, Cloud, ArrowRightLeft, GitBranch, Coins, Activity, Award } from 'lucide-react';
+import { ShieldCheck, Cloud, ArrowRightLeft, GitBranch, Coins, Activity } from 'lucide-react';
 
 const pillarIcons = [Cloud, ShieldCheck, ArrowRightLeft, GitBranch, Coins, Activity];
 ---
@@ -66,10 +66,17 @@ const pillarIcons = [Cloud, ShieldCheck, ArrowRightLeft, GitBranch, Coins, Activ
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
               {credentialsConfig.certifications.map((cert) => (
-                <div class="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-theme)] flex flex-col justify-between gap-2.5">
+                <div class="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-theme)] flex flex-col justify-between gap-3">
                   <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <Award className="w-4 h-4 text-[#FF9900] shrink-0" aria-hidden="true" />
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <div class="w-12 h-12 rounded-xl bg-white border border-[var(--border-theme)] p-1 flex items-center justify-center overflow-hidden shrink-0">
+                        <img
+                          src={cert.image}
+                          alt={cert.label}
+                          loading="lazy"
+                          class={`w-full h-full object-contain ${cert.compactPadding ? 'p-0.5' : 'scale-125'}`}
+                        />
+                      </div>
                       <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-theme)] text-[var(--text-secondary)]">
                         {cert.level}
                       </span>

@@ -1,15 +1,7 @@
 import React, { useState } from 'react';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Award,
-  Code2,
-  Cloud,
-  Layers,
-  ShieldCheck,
-  Quote,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { credentialsConfig } from '../../config/credentials';
+import { withBase } from '../../utils/url';
 
 interface HighlightSlide {
   quote: string;
@@ -49,34 +41,6 @@ const defaultSlides: HighlightSlide[] = [
   },
 ];
 
-const hexBadges = [
-  {
-    shortTitle: 'AWS Certified AI Practitioner',
-    icon: Cloud,
-    filled: false,
-  },
-  {
-    shortTitle: 'AWS Certified Developer – Associate',
-    icon: Code2,
-    filled: true,
-  },
-  {
-    shortTitle: 'AWS Certified Solutions Architect – Associate',
-    icon: Layers,
-    filled: false,
-  },
-  {
-    shortTitle: 'AWS Certified Solutions Architect – Professional',
-    icon: Award,
-    filled: true,
-  },
-  {
-    shortTitle: 'AWS Certified Security – Specialty',
-    icon: ShieldCheck,
-    filled: false,
-  },
-];
-
 export const CredentialsAndHighlightsSection: React.FC = () => {
   const hasRealTestimonials =
     credentialsConfig.showTestimonials && credentialsConfig.testimonials.length > 0;
@@ -105,7 +69,7 @@ export const CredentialsAndHighlightsSection: React.FC = () => {
     <section className="py-16 sm:py-24 border-b border-[var(--border-theme)] bg-[var(--bg-main)]">
       <div className="eco-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* LEFT COLUMN: Carousel Card (Real Testimonials when verified, or Engineering Highlights) */}
+          {/* LEFT COLUMN: Carousel Card */}
           <div className="lg:col-span-5">
             <div className="mb-6">
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
@@ -137,7 +101,6 @@ export const CredentialsAndHighlightsSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Carousel Controls */}
             <div className="mt-5 flex items-center gap-3">
               <button
                 type="button"
@@ -177,7 +140,7 @@ export const CredentialsAndHighlightsSection: React.FC = () => {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Our Credentials & Credibility + 5 Hexagonal AWS Certification Badges */}
+          {/* RIGHT COLUMN: Our Credentials & Credibility + Official AWS Certification Badge Images */}
           <div className="lg:col-span-7">
             <div className="mb-6">
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
@@ -190,39 +153,28 @@ export const CredentialsAndHighlightsSection: React.FC = () => {
               Certified people, proven processes and a security-first, sustainability-minded approach on every engagement.
             </p>
 
-            {/* 5 Hexagonal Badges Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5">
-              {hexBadges.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div key={item.shortTitle} className="flex flex-col items-center text-center group">
-                    <div className="relative w-20 h-22 flex items-center justify-center mb-3 transition-transform duration-200 group-hover:-translate-y-1">
-                      <svg
-                        viewBox="0 0 100 112"
-                        className="w-full h-full"
-                        aria-hidden="true"
-                      >
-                        <polygon
-                          points="50,3 95,29 95,83 50,109 5,83 5,29"
-                          fill={item.filled ? '#FF9900' : 'transparent'}
-                          stroke="#FF9900"
-                          strokeWidth="3.5"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <Icon
-                        className={`absolute w-7 h-7 ${
-                          item.filled ? 'text-[#090D16]' : 'text-[#FF9900]'
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="text-xs font-semibold text-[var(--text-primary)] leading-snug">
-                      {item.shortTitle}
-                    </p>
+            {/* 5 Official AWS Certification Badges */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+              {credentialsConfig.certifications.map((cert) => (
+                <div
+                  key={cert.label}
+                  className="flex flex-col items-center text-center group"
+                >
+                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white border border-[var(--border-theme)] shadow-sm flex items-center justify-center p-2 mb-3 overflow-hidden transition-transform duration-200 group-hover:-translate-y-1">
+                    <img
+                      src={withBase(cert.image)}
+                      alt={cert.label}
+                      loading="lazy"
+                      className={`w-full h-full object-contain ${
+                        cert.compactPadding ? 'p-1.5' : 'scale-125'
+                      }`}
+                    />
                   </div>
-                );
-              })}
+                  <p className="text-xs font-semibold text-[var(--text-primary)] leading-snug">
+                    {cert.label}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

@@ -240,11 +240,21 @@ const differentiators = [
               ))}
             {credentialsConfig.showCertifications &&
               credentialsConfig.certifications.map((c) => (
-                <div class="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-theme)] flex flex-col justify-between gap-2">
+                <div class="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-theme)] flex flex-col justify-between gap-3">
                   <div>
-                    <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-theme)] text-[var(--accent-primary)] mb-2">
-                      {c.level}
-                    </span>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <div class="w-14 h-14 rounded-xl bg-white border border-[var(--border-theme)] p-1 flex items-center justify-center overflow-hidden shrink-0">
+                        <img
+                          src={c.image}
+                          alt={c.label}
+                          loading="lazy"
+                          class={`w-full h-full object-contain ${c.compactPadding ? 'p-0.5' : 'scale-125'}`}
+                        />
+                      </div>
+                      <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-theme)] text-[var(--accent-primary)]">
+                        {c.level}
+                      </span>
+                    </div>
                     <p class="font-heading text-sm font-bold text-[var(--text-primary)] leading-snug">{c.label}</p>
                   </div>
                   <p class="text-[11px] text-[var(--text-secondary)]">{c.verificationNote}</p>
