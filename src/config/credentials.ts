@@ -8,6 +8,8 @@
 
 export interface VerifiedBadge {
   label: string;
+  level: string;
+  domain: string;
   issuer: string;
   verificationNote: string;
 }
@@ -32,16 +34,52 @@ export interface VerifiedTestimonial {
 }
 
 export const credentialsConfig = {
-  // Visibility toggles — enable only after verification
+  // Visibility toggles
   showPartnerCredentials: false,
-  showCertifications: false,
+  showCertifications: true,
   showClientLogos: false,
   showTestimonials: false,
   showVerifiedMetrics: false,
 
   // Editable arrays for verified evidence
   partnerCredentials: [] as VerifiedBadge[],
-  certifications: [] as VerifiedBadge[],
+  certifications: [
+    {
+      label: 'AWS Certified AI Practitioner',
+      level: 'Foundational',
+      domain: 'AI & Machine Learning',
+      issuer: 'Amazon Web Services',
+      verificationNote: 'Validated AI/ML and generative AI concepts on AWS.',
+    },
+    {
+      label: 'AWS Certified Developer – Associate',
+      level: 'Associate',
+      domain: 'Application Development',
+      issuer: 'Amazon Web Services',
+      verificationNote: 'Developing, deploying, and debugging cloud-native AWS applications.',
+    },
+    {
+      label: 'AWS Certified Solutions Architect – Associate',
+      level: 'Associate',
+      domain: 'Cloud Architecture',
+      issuer: 'Amazon Web Services',
+      verificationNote: 'Designing secure, resilient, high-performing AWS architectures.',
+    },
+    {
+      label: 'AWS Certified Solutions Architect – Professional',
+      level: 'Professional',
+      domain: 'Enterprise Architecture',
+      issuer: 'Amazon Web Services',
+      verificationNote: 'Complex multi-account, hybrid, and enterprise-scale AWS design.',
+    },
+    {
+      label: 'AWS Certified Security – Specialty',
+      level: 'Specialty',
+      domain: 'Security & Governance',
+      issuer: 'Amazon Web Services',
+      verificationNote: 'Specialized IAM, cryptography, incident response, and security controls.',
+    },
+  ] as VerifiedBadge[],
   clientLogos: [] as ClientLogoItem[],
   testimonials: [] as VerifiedTestimonial[],
   verifiedMetrics: [] as VerifiedMetric[],

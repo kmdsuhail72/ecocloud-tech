@@ -1,6 +1,6 @@
 ---
 import { credentialsConfig } from '../../config/credentials';
-import { ShieldCheck, Cloud, ArrowRightLeft, GitBranch, Coins, Activity } from 'lucide-react';
+import { ShieldCheck, Cloud, ArrowRightLeft, GitBranch, Coins, Activity, Award } from 'lucide-react';
 
 const pillarIcons = [Cloud, ShieldCheck, ArrowRightLeft, GitBranch, Coins, Activity];
 ---
@@ -60,15 +60,26 @@ const pillarIcons = [Cloud, ShieldCheck, ArrowRightLeft, GitBranch, Coins, Activ
         )}
 
         {credentialsConfig.showCertifications && credentialsConfig.certifications.length > 0 && (
-          <div>
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)] mb-3">
-              Verified Certifications
+          <div class="md:col-span-2">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)] mb-4">
+              AWS Certified Engineering Credentials
             </h3>
-            <div class="flex flex-wrap gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
               {credentialsConfig.certifications.map((cert) => (
-                <span class="px-3 py-1.5 rounded-md bg-[var(--bg-main)] border border-[var(--border-theme)] text-xs text-[var(--text-primary)]">
-                  {cert.label}
-                </span>
+                <div class="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-theme)] flex flex-col justify-between gap-2.5">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <Award className="w-4 h-4 text-[#FF9900] shrink-0" aria-hidden="true" />
+                      <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-theme)] text-[var(--text-secondary)]">
+                        {cert.level}
+                      </span>
+                    </div>
+                    <p class="font-heading text-sm font-bold text-[var(--text-primary)] leading-snug">
+                      {cert.label}
+                    </p>
+                  </div>
+                  <p class="text-[11px] text-[var(--text-secondary)]">{cert.domain}</p>
+                </div>
               ))}
             </div>
           </div>

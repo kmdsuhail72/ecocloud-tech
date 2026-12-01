@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { awsServiceCategories } from '../../content/services';
+import { credentialsConfig } from '../../config/credentials';
 import {
   Cpu,
   HardDrive,
@@ -12,6 +13,7 @@ import {
   HardDriveDownload,
   ArrowRight,
   CheckCircle2,
+  Award,
 } from 'lucide-react';
 
 const iconMap: Record<string, any> = {
@@ -48,6 +50,22 @@ const iconMap: Record<string, any> = {
         <p class="text-xs text-[#94A3B8]">
           Note: Amazon Web Services (AWS) and all AWS service names are trademarks of Amazon.com, Inc. Ecocloud Tech provides independent consulting, architecture, and implementation services on AWS.
         </p>
+
+        {credentialsConfig.showCertifications && credentialsConfig.certifications.length > 0 && (
+          <div class="mt-6 pt-5 border-t border-[var(--border-theme)]">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)] mb-3">
+              Team AWS Certifications
+            </p>
+            <div class="flex flex-wrap gap-2">
+              {credentialsConfig.certifications.map((cert) => (
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-theme)] text-xs font-medium text-[var(--text-primary)]">
+                  <Award className="w-3.5 h-3.5 text-[#FF9900] shrink-0" aria-hidden="true" />
+                  <span>{cert.label}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   </section>
