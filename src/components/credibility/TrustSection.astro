@@ -40,7 +40,6 @@ const pillarIcons = [Cloud, ShieldCheck, ArrowRightLeft, GitBranch, Coins, Activ
     </div>
 
     {(credentialsConfig.showPartnerCredentials ||
-      credentialsConfig.showCertifications ||
       credentialsConfig.showClientLogos ||
       credentialsConfig.showVerifiedMetrics) && (
       <div class="mt-10 pt-8 border-t border-[var(--border-theme)] grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -54,39 +53,6 @@ const pillarIcons = [Cloud, ShieldCheck, ArrowRightLeft, GitBranch, Coins, Activ
                 <span class="px-3 py-1.5 rounded-md bg-[var(--bg-main)] border border-[var(--border-theme)] text-xs text-[var(--text-primary)]">
                   {badge.label} — {badge.issuer}
                 </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {credentialsConfig.showCertifications && credentialsConfig.certifications.length > 0 && (
-          <div class="md:col-span-2">
-            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)] mb-4">
-              AWS Certified Engineering Credentials
-            </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-              {credentialsConfig.certifications.map((cert) => (
-                <div class="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-theme)] flex flex-col justify-between gap-3">
-                  <div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                      <div class="w-12 h-12 rounded-xl bg-white border border-[var(--border-theme)] p-1 flex items-center justify-center overflow-hidden shrink-0">
-                        <img
-                          src={cert.image}
-                          alt={cert.label}
-                          loading="lazy"
-                          class={`w-full h-full object-contain ${cert.compactPadding ? 'p-0.5' : 'scale-125'}`}
-                        />
-                      </div>
-                      <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-theme)] text-[var(--text-secondary)]">
-                        {cert.level}
-                      </span>
-                    </div>
-                    <p class="font-heading text-sm font-bold text-[var(--text-primary)] leading-snug">
-                      {cert.label}
-                    </p>
-                  </div>
-                  <p class="text-[11px] text-[var(--text-secondary)]">{cert.domain}</p>
-                </div>
               ))}
             </div>
           </div>
