@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/hero/HeroSection.astro';
 import TrustSection from '../components/credibility/TrustSection.astro';
+import { CredentialsAndHighlightsSection } from '../components/credibility/CredentialsAndHighlightsSection';
 import ServiceLifecycle from '../components/services/ServiceLifecycle.astro';
 import { CloudEcosystemShowcase } from '../components/services/CloudEcosystemShowcase';
 import { InteractiveArchitectureDiagrams } from '../components/architecture/InteractiveArchitectureDiagrams';
@@ -18,6 +19,7 @@ import BusinessImpactAndAdvantage from '../components/sections/BusinessImpactAnd
   description="Explore cloud migration, AWS infrastructure, DevOps automation, security, cost optimization, and managed cloud services with Ecocloud Tech."
 >
   <HeroSection />
+  <CredentialsAndHighlightsSection client:visible />
   <TrustSection />
   <ServiceLifecycle />
   <CloudEcosystemShowcase client:visible />
