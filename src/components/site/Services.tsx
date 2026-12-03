@@ -1,0 +1,110 @@
+import { ChartLine, CircleCheck, CloudUpload, Coins, Infinity as InfinityIcon, Layers, Leaf, PiggyBank, Rocket, ShieldCheck } from "lucide-react";
+import laptopImg from "@/assets/laptop-dashboard.jpg";
+import { SectionHeading } from "./SectionHeading";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+
+const SERVICES = [
+  { icon: CloudUpload, title: "Cloud Migration", text: "Move to AWS with minimal downtime and zero data loss." },
+  { icon: Layers, title: "Cloud Architecture", text: "Design scalable, resilient and well-architected systems." },
+  { icon: ShieldCheck, title: "Security & Compliance", text: "Meet industry standards with built-in, layered security." },
+  { icon: InfinityIcon, title: "DevOps on AWS", text: "Automate, build and release faster with CI/CD pipelines." },
+  { icon: PiggyBank, title: "Cost Optimization", text: "Reduce spend with right-sizing and smart savings plans." },
+  { icon: Leaf, title: "Sustainable Cloud", text: "Lower carbon footprint with greener, efficient workloads." },
+];
+
+export function Services() {
+  return (
+    <section id="services" className="container-site py-20">
+      <SectionHeading title="Our AWS Services" sub="End-to-end AWS cloud services to build, run and grow your business." />
+      <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+        {SERVICES.map(({ icon: Icon, title, text }) => (
+          <article
+            key={title}
+            className="group rounded-2xl border border-border bg-secondary p-6 shadow-card transition-all hover:-translate-y-1 hover:border-brand/40 hover:bg-card hover:shadow-float"
+          >
+            <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-light text-brand-deep transition-colors group-hover:bg-brand group-hover:text-primary-foreground">
+              <Icon className="h-7 w-7" />
+            </span>
+            <h3 className="mt-5 text-base font-bold">{title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+          </article>
+        ))}
+      </div>
+      <Button variant="outline-brand" asChild className="mt-8"><Link to="/aws-services">View all AWS services <ArrowRight /></Link></Button>
+    </section>
+  );
+}
+
+const TASKS = [
+  "Migrate business applications to AWS with zero disruption",
+  "Build scalable web platforms that grow with your customers",
+  "Set up secure data storage, backup and disaster recovery",
+  "Enable real-time analytics and business dashboards",
+  "Automate business processes with serverless workflows",
+];
+
+export function BusinessTasks() {
+  return (
+    <section id="solutions" className="container-site">
+      <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-brand-light p-8 md:p-12 lg:grid-cols-[1fr_1fr_0.9fr]">
+        <div>
+          <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand text-primary-foreground shadow-glow">
+            <ChartLine className="h-8 w-8" />
+          </span>
+          <h2 className="mt-6 text-3xl font-extrabold leading-tight sm:text-[34px]">Real Business Tasks We Solve with AWS</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            From day-one migrations to always-on analytics, we turn everyday business challenges into reliable cloud
+            outcomes.
+          </p>
+          <Button variant="outline-brand" asChild className="mt-6"><Link to="/business-solutions">Explore business solutions <ArrowRight /></Link></Button>
+        </div>
+        <ul className="space-y-4">
+          {TASKS.map((t) => (
+            <li key={t} className="flex items-start gap-3">
+              <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+              <span className="font-medium text-heading">{t}</span>
+            </li>
+          ))}
+        </ul>
+        <img
+          src={laptopImg}
+          alt="Laptop showing a cloud dashboard next to a green plant"
+          width={1312}
+          height={1199}
+          loading="lazy"
+          className="mx-auto w-full max-w-sm rounded-2xl mix-blend-multiply"
+        />
+      </div>
+    </section>
+  );
+}
+
+const IMPACT = [
+  { icon: Rocket, title: "Faster Delivery", text: "Launch new features and products up to 3x faster with automated pipelines." },
+  { icon: Coins, title: "Cost Savings", text: "Pay only for what you use and cut waste with continuous optimization." },
+  { icon: ShieldCheck, title: "Higher Reliability", text: "Multi-AZ designs and proactive monitoring keep you always online." },
+  { icon: Leaf, title: "Sustainable Growth", text: "Scale your business while shrinking your carbon footprint." },
+];
+
+export function Impact() {
+  return (
+    <section className="container-site py-20">
+      <SectionHeading title="Business Impact with EcoCloud Tech" />
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {IMPACT.map(({ icon: Icon, title, text }) => (
+          <article key={title} className="flex gap-4 rounded-2xl bg-secondary p-6 transition-all hover:-translate-y-1 hover:shadow-card">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-primary-foreground">
+              <Icon className="h-6 w-6" />
+            </span>
+            <div>
+              <h3 className="text-base font-bold">{title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

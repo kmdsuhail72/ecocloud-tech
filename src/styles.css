@@ -1,0 +1,300 @@
+/*
+ * Tailwind v4 entry: all design tokens and custom utilities live here.
+ * Keep @imports in this top block and load remote fonts from src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-light: var(--brand-light);
+  --color-brand-light-2: var(--brand-light-2);
+  --color-brand-light-3: var(--brand-light-3);
+  --color-nebula: var(--nebula);
+  --color-nebula-light: var(--nebula-light);
+  --color-nebula-deep: var(--nebula-deep);
+  --color-gold: var(--gold);
+  --color-aws-orange: var(--aws-orange);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-google-bg: var(--google-bg);
+  --color-google-border: var(--google-border);
+  --color-google-text: var(--google-text);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --shadow-glow: var(--shadow-glow);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* EcoCloud night theme: deep aubergine surfaces, violet light and orange actions. */
+  --background: oklch(0.105 0.018 305);
+  --foreground: oklch(0.91 0.018 300);
+  --heading: oklch(0.975 0.008 300);
+  --card: oklch(0.145 0.025 305);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.145 0.025 305);
+  --popover-foreground: var(--foreground);
+  --secondary: oklch(0.16 0.03 305);
+  --secondary-foreground: var(--heading);
+  --muted: oklch(0.19 0.03 305);
+  --muted-foreground: oklch(0.71 0.035 300);
+  --accent: oklch(0.25 0.075 305);
+  --accent-foreground: var(--heading);
+  --border: oklch(0.28 0.045 305);
+  --input: oklch(0.32 0.05 305);
+
+  --navy: oklch(0.09 0.018 305);
+  --navy-soft: oklch(0.185 0.045 305);
+  --brand: oklch(0.72 0.19 48);
+  --brand-deep: oklch(0.82 0.13 60);
+  --brand-light: oklch(0.19 0.045 320);
+  --brand-light-2: oklch(0.235 0.065 310);
+  --brand-light-3: oklch(0.3 0.09 305);
+  --nebula: oklch(0.62 0.22 295);
+  --nebula-light: oklch(0.79 0.15 295);
+  --nebula-deep: oklch(0.4 0.16 295);
+  --gold: oklch(0.83 0.16 82);
+  --aws-orange: oklch(0.75 0.18 55);
+  --aws-yellow: oklch(0.86 0.15 85);
+  --on-dark: oklch(0.985 0.005 300);
+  --on-dark-muted: oklch(0.75 0.035 300);
+  /* WebGL-compatible sculpture palette, read by the client-only scene. */
+  --scene-cloud: #eee7ff;
+  --scene-violet: #8b5cf6;
+  --scene-accent: #f08a3c;
+
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.16 0.035 40);
+  --ring: var(--brand);
+  --destructive: oklch(0.68 0.2 25);
+  --destructive-foreground: oklch(0.98 0.005 25);
+
+  /* Google sign-in button retains Google's required light treatment. */
+  --google-bg: oklch(1 0 0);
+  --google-border: oklch(0.553 0.004 145);
+  --google-text: oklch(0.235 0 0);
+
+  --gradient-aws: linear-gradient(95deg, var(--aws-yellow), var(--aws-orange));
+  --gradient-brand: linear-gradient(105deg, oklch(0.78 0.18 62), var(--brand));
+  --gradient-cloud: linear-gradient(100deg, var(--nebula-light), var(--brand));
+  --gradient-hero: linear-gradient(90deg, var(--background) 24%, color-mix(in oklab, var(--background) 88%, transparent) 46%, transparent 78%);
+  --gradient-cta: linear-gradient(90deg, var(--navy) 25%, color-mix(in oklab, var(--navy) 72%, transparent) 62%, transparent);
+  --shadow-card: 0 1px 0 color-mix(in oklab, var(--nebula-light) 5%, transparent), 0 16px 40px -24px oklch(0.02 0.01 305 / 80%);
+  --shadow-float: 0 24px 70px -28px oklch(0.02 0.01 305 / 90%), 0 0 0 1px color-mix(in oklab, var(--nebula) 8%, transparent);
+  --shadow-glow: 0 12px 34px -12px color-mix(in oklab, var(--brand) 60%, transparent);
+
+  --chart-1: var(--brand);
+  --chart-2: var(--nebula);
+  --chart-3: var(--nebula-light);
+  --chart-4: var(--gold);
+  --chart-5: oklch(0.65 0.16 210);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--heading);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+:root[data-theme="bright"] {
+  --background: oklch(0.985 0.004 300);
+  --foreground: oklch(0.3 0.035 305);
+  --heading: oklch(0.2 0.04 305);
+  --card: oklch(1 0 0);
+  --popover: var(--card);
+  --secondary: oklch(0.95 0.014 300);
+  --muted: oklch(0.94 0.014 300);
+  --muted-foreground: oklch(0.46 0.03 300);
+  --accent: oklch(0.92 0.035 305);
+  --border: oklch(0.85 0.02 305);
+  --input: oklch(0.75 0.03 305);
+  --brand-deep: oklch(0.5 0.15 45);
+  --brand-light: oklch(0.96 0.02 55);
+  --brand-light-2: oklch(0.93 0.035 55);
+  --brand-light-3: oklch(0.88 0.06 55);
+  --nebula-light: oklch(0.49 0.19 295);
+  --gold: oklch(0.56 0.12 75);
+  --gradient-aws: linear-gradient(95deg, var(--brand-deep), oklch(0.58 0.16 55));
+  --gradient-cloud: linear-gradient(100deg, var(--nebula-light), var(--brand-deep));
+  --gradient-hero: linear-gradient(90deg, var(--background) 24%, color-mix(in oklab, var(--background) 94%, transparent) 46%, color-mix(in oklab, var(--background) 65%, transparent) 100%);
+  --shadow-card: 0 1px 3px color-mix(in oklab, var(--navy) 6%, transparent), 0 16px 40px -24px color-mix(in oklab, var(--navy) 18%, transparent);
+  --shadow-float: 0 24px 70px -28px color-mix(in oklab, var(--navy) 20%, transparent), 0 0 0 1px color-mix(in oklab, var(--nebula) 8%, transparent);
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--color-heading);
+    letter-spacing: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--nebula) 45%, transparent);
+    color: var(--heading);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 1024px) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility text-gradient-aws {
+  background-image: var(--gradient-aws);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-cloud {
+  background-image: var(--gradient-cloud);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand-gradient {
+  background-image: var(--gradient-brand);
+}
+
+@utility bg-nebula-gradient {
+  background-image: linear-gradient(120deg, var(--nebula-deep), var(--nebula));
+}
+
+@utility bg-hero-fade {
+  background-image: var(--gradient-hero);
+}
+
+@utility bg-cta-fade {
+  background-image: var(--gradient-cta);
+}
+
+@utility site-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--nebula) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--nebula) 8%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@utility glass-panel {
+  background: color-mix(in oklab, var(--card) 82%, transparent);
+  backdrop-filter: blur(22px) saturate(135%);
+}
+
+@utility heading-underline {
+  position: relative;
+  padding-bottom: 0.75rem;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3rem;
+    height: 3px;
+    border-radius: 9999px;
+    background: var(--gradient-cloud);
+  }
+}
+
+@utility chevron-step {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%);
+}
+
+@utility chevron-step-first {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%);
+}
+
+@utility hexagon {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@utility animate-float {
+  animation: float-soft 6s ease-in-out infinite;
+}
