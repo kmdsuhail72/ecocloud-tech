@@ -110,7 +110,13 @@ function CaseStudyPage() {
   return (
     <PageShell>
       {/* Hero */}
-      <section className="bg-navy">
+      <section className="relative isolate overflow-hidden bg-navy">
+        <img
+          src={cs.image}
+          alt=""
+          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover opacity-35"
+        />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-cta-fade" />
         <div className="container-site py-16 lg:py-20">
           <Link to="/" hash="case-studies" className="inline-flex items-center gap-2 text-sm font-medium text-on-dark-muted transition-colors hover:text-brand">
             <ArrowLeft className="h-4 w-4" /> All case studies

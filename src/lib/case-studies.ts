@@ -1,10 +1,17 @@
 import { Building2, GraduationCap, HeartPulse, Landmark, ShoppingCart, Truck, type LucideIcon } from "lucide-react";
+import retailnextImg from "@/assets/projects/retailnext-ecommerce.jpg";
+import finedgeImg from "@/assets/projects/finedge-fintech.jpg";
+import greengridImg from "@/assets/projects/greengrid-energy.jpg";
+import carefirstImg from "@/assets/projects/carefirst-healthcare.jpg";
+import learnsphereImg from "@/assets/projects/learnsphere-edtech.jpg";
+import swiftmoveImg from "@/assets/projects/swiftmove-logistics.jpg";
 
 export type CaseStudy = {
   slug: string;
   client: string;
   industry: string;
   icon: LucideIcon;
+  image: string;
   title: string;
   summary: string;
   headline: { value: string; label: string };
@@ -25,6 +32,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: "RetailNext",
     industry: "Retail & E-commerce",
     icon: ShoppingCart,
+    image: retailnextImg,
     title: "Festive-season ready e-commerce on AWS",
     summary: "Moved an on-premise shopping platform to AWS so it could handle 10x traffic spikes during sales.",
     headline: { value: "32%", label: "lower monthly cloud bill" },
@@ -74,6 +82,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: "FinEdge Solutions",
     industry: "Financial Services",
     icon: Landmark,
+    image: finedgeImg,
     title: "Weekly releases for a lending platform",
     summary: "Automated build, test and deployment so the team ships every week instead of every quarter.",
     headline: { value: "12x", label: "more frequent releases" },
@@ -123,6 +132,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: "GreenGrid Energy",
     industry: "Energy & Utilities",
     icon: Building2,
+    image: greengridImg,
     title: "Growth without a bigger carbon footprint",
     summary: "Re-architected analytics workloads to run on efficient, Graviton-based infrastructure.",
     headline: { value: "41%", label: "lower compute emissions" },
@@ -172,6 +182,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: "CareFirst Clinics",
     industry: "Healthcare",
     icon: HeartPulse,
+    image: carefirstImg,
     title: "Secure patient records across 40 clinics",
     summary: "Centralised patient data in a secure, encrypted AWS environment with reliable disaster recovery.",
     headline: { value: "0", label: "data-loss incidents since launch" },
@@ -221,6 +232,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: "LearnSphere",
     industry: "EdTech",
     icon: GraduationCap,
+    image: learnsphereImg,
     title: "Live classes for 200,000 students",
     summary: "Scaled a learning platform for exam-season peaks with serverless APIs and on-demand video.",
     headline: { value: "200K", label: "concurrent learners" },
@@ -270,6 +282,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: "SwiftMove Logistics",
     industry: "Logistics",
     icon: Truck,
+    image: swiftmoveImg,
     title: "Real-time fleet tracking and dashboards",
     summary: "Turned GPS and delivery data into live dashboards that help dispatchers plan better routes.",
     headline: { value: "18%", label: "less fuel used per delivery" },
