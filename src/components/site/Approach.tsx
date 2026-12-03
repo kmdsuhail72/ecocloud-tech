@@ -2,6 +2,11 @@ import { useState } from "react";
 import { BadgeCheck, ChevronLeft, ChevronRight, Leaf, PiggyBank, PencilRuler, Quote, Rocket, SearchCheck, Settings2, ShieldCheck, Star, TrendingUp, Award } from "lucide-react";
 import { cn } from "@/lib/utils";
 import avatarImg from "@/assets/avatar-rahul.jpg";
+import certAiPractitioner from "@/assets/certifications/aws-ai-practitioner.png";
+import certDeveloperAssociate from "@/assets/certifications/aws-developer-associate.png";
+import certSecuritySpecialty from "@/assets/certifications/aws-security-specialty.png";
+import certSolutionsArchitectAssociate from "@/assets/certifications/aws-solutions-architect-associate.png";
+import certSolutionsArchitectProfessional from "@/assets/certifications/aws-solutions-architect-professional.png";
 import { SectionHeading } from "./SectionHeading";
 import { CASE_STUDIES } from "@/lib/case-studies";
 
@@ -64,6 +69,14 @@ const CREDENTIALS = [
   { icon: ShieldCheck, label: "Security First", dark: true },
   { icon: PiggyBank, label: "Cost Optimization", dark: false },
   { icon: Leaf, label: "Sustainable Cloud", dark: true },
+];
+
+const AWS_CERTIFICATIONS = [
+  { label: "AWS Certified AI Practitioner", image: certAiPractitioner, compact: false },
+  { label: "AWS Certified Developer – Associate", image: certDeveloperAssociate, compact: true },
+  { label: "AWS Certified Solutions Architect – Associate", image: certSolutionsArchitectAssociate, compact: false },
+  { label: "AWS Certified Solutions Architect – Professional", image: certSolutionsArchitectProfessional, compact: false },
+  { label: "AWS Certified Security – Specialty", image: certSecuritySpecialty, compact: false },
 ];
 
 export function TestimonialsCredentials() {
@@ -135,6 +148,27 @@ export function TestimonialsCredentials() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-10">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-deep">AWS Certifications</h3>
+            <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5">
+              {AWS_CERTIFICATIONS.map(({ label, image, compact }) => (
+                <li key={label} className="group flex flex-col items-center text-center">
+                  <span className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-border bg-cert-surface p-2 shadow-card transition-transform duration-200 group-hover:-translate-y-1">
+                    <img
+                      src={image}
+                      alt={label}
+                      width={96}
+                      height={96}
+                      loading="lazy"
+                      className={cn("h-full w-full object-contain", compact ? "p-1" : "scale-125")}
+                    />
+                  </span>
+                  <span className="mt-2.5 text-xs font-semibold leading-snug text-heading">{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

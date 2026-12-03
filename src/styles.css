@@ -67,6 +67,7 @@
   --color-google-bg: var(--google-bg);
   --color-google-border: var(--google-border);
   --color-google-text: var(--google-text);
+  --color-cert-surface: var(--cert-surface);
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --shadow-card: var(--shadow-card);
   --shadow-float: var(--shadow-float);
@@ -123,6 +124,8 @@
   --google-bg: oklch(1 0 0);
   --google-border: oklch(0.553 0.004 145);
   --google-text: oklch(0.235 0 0);
+  /* Official AWS badge PNGs use a white matte background in both themes. */
+  --cert-surface: oklch(1 0 0);
 
   --gradient-aws: linear-gradient(95deg, var(--aws-yellow), var(--aws-orange));
   --gradient-brand: linear-gradient(105deg, oklch(0.78 0.18 62), var(--brand));

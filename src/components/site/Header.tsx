@@ -66,7 +66,7 @@ export function Header() {
               <div key={item.label} className="group relative">
                 <Link
                   to={item.to}
-                  hash={item.hash}
+                  {...(item.hash ? { hash: item.hash } : {})}
                   className="flex items-center gap-1 rounded-full px-3.5 py-2.5 text-[13px] font-semibold text-foreground transition-colors hover:bg-accent hover:text-heading"
                 >
                   {item.label}
@@ -78,7 +78,7 @@ export function Header() {
                       <Link
                         key={s.label}
                         to={s.to}
-                        hash={s.hash}
+                        {...(s.hash ? { hash: s.hash } : {})}
                         className="block rounded-xl px-3 py-2.5 text-sm text-foreground hover:bg-accent hover:text-heading"
                       >
                         {s.label}
@@ -111,7 +111,7 @@ export function Header() {
                 <Link
                   key={item.label}
                   to={item.to}
-                  hash={item.hash}
+                  {...(item.hash ? { hash: item.hash } : {})}
                   onClick={() => setOpen(false)}
                   className="rounded-xl px-3 py-3 font-medium text-heading hover:bg-accent"
                 >
