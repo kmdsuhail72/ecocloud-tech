@@ -1,7 +1,10 @@
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CircleCheck, CloudUpload, Infinity as InfinityIcon, Layers, Leaf, PiggyBank, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "./SectionHeading";
+
+const AwsHologramScene = lazy(() => import("./AwsHologramScene"));
 
 export const AWS_SERVICES = [
   { id: "cloud-migration", icon: CloudUpload, title: "Cloud Migration", intro: "Move to AWS with minimal downtime and zero data loss.",
@@ -31,17 +34,31 @@ export const AWS_SERVICES = [
 ];
 
 export function AwsServicesContent() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   return (
     <>
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-nebula-gradient opacity-60" />
-        <div className="container-site py-16 sm:py-20">
-          <p className="text-sm font-bold uppercase tracking-widest text-brand">AWS Partner · EcoCloud Tech</p>
-          <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-tight text-heading sm:text-5xl">Our AWS Services</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">End-to-end AWS cloud services to build, run and grow your business — securely, cost-efficiently and sustainably.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button variant="brand" size="xl" asChild><Link to="/contact">Talk to a cloud expert <ArrowRight /></Link></Button>
-            <Button variant="outline-brand" size="xl" asChild><Link to="/" hash="advisor">Get a free cloud assessment <ArrowRight /></Link></Button>
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_76%_50%,color-mix(in_oklab,var(--nebula)_26%,transparent),transparent_44%)]" />
+        <div className="container-site grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-widest text-brand">AWS Partner · EcoCloud Tech</p>
+            <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-tight text-heading sm:text-5xl">Our AWS Services</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">End-to-end AWS cloud services to build, run and grow your business — securely, cost-efficiently and sustainably.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button variant="brand" size="xl" asChild><Link to="/contact">Talk to a cloud expert <ArrowRight /></Link></Button>
+              <Button variant="outline-brand" size="xl" asChild><Link to="/" hash="advisor">Get a free cloud assessment <ArrowRight /></Link></Button>
+            </div>
+          </div>
+
+          <div className="relative hidden h-[360px] w-full lg:block xl:h-[400px]" aria-hidden="true">
+            {mounted && (
+              <Suspense fallback={null}>
+                <AwsHologramScene />
+              </Suspense>
+            )}
           </div>
         </div>
       </section>

@@ -1,30 +1,14 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ExtrudeGeometry, Shape, type Group } from "three";
+import { useEffect, useMemo, useRef } from "react";
+import type { Group } from "three";
+import { createCloudGeometry, useScenePaletteAndMotion, type ScenePalette } from "./cloudSceneUtils";
 
-type Palette = { cloud: string; violet: string; accent: string };
-
-function Sculpture({ palette, reducedMotion, onReady }: { palette: Palette; reducedMotion: boolean; onReady: () => void }) {
+function Sculpture({ palette, reducedMotion, onReady }: { palette: ScenePalette; reducedMotion: boolean; onReady: () => void }) {
   const group = useRef<Group>(null);
   const elapsed = useRef(0);
   const frames = useRef(0);
-  const geometry = useMemo(() => {
-    // A single continuous cloud silhouette, not intersecting sphere stand-ins.
-    const cloud = new Shape();
-    cloud.moveTo(-1.25, -0.65);
-    cloud.bezierCurveTo(-2.35, -0.65, -2.35, 0.75, -1.3, 0.77);
-    cloud.bezierCurveTo(-1.25, 1.8, 0.32, 2.02, 0.7, 0.98);
-    cloud.bezierCurveTo(1.32, 1.28, 1.95, 0.77, 1.88, 0.2);
-    cloud.bezierCurveTo(2.6, -0.05, 2.2, -0.65, 1.65, -0.65);
-    cloud.lineTo(-1.25, -0.65);
-    const result = new ExtrudeGeometry(cloud, {
-      depth: 0.5, bevelEnabled: true, bevelSegments: 8,
-      steps: 1, bevelSize: 0.18, bevelThickness: 0.18, curveSegments: 48,
-    });
-    result.center();
-    return result;
-  }, []);
+  const geometry = useMemo(() => createCloudGeometry(), []);
   useEffect(() => () => geometry.dispose(), [geometry]);
   useFrame((state, delta) => {
     frames.current += 1;
@@ -53,17 +37,7 @@ function Sculpture({ palette, reducedMotion, onReady }: { palette: Palette; redu
 
 export default function HeroScene() {
   const wrapper = useRef<HTMLDivElement>(null);
-  const [palette, setPalette] = useState<Palette | null>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  useEffect(() => {
-    const tokens = getComputedStyle(document.documentElement);
-    setPalette({ cloud: tokens.getPropertyValue("--scene-cloud").trim(), violet: tokens.getPropertyValue("--scene-violet").trim(), accent: tokens.getPropertyValue("--scene-accent").trim() });
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
+  const { palette, reducedMotion } = useScenePaletteAndMotion();
   return (
     <div ref={wrapper} className="h-full w-full">
       {palette && <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 7.5], fov: 42 }} gl={{ antialias: true, alpha: true }}>
