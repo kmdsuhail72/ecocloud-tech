@@ -24,7 +24,7 @@ export function Hero() {
           alt="Glowing violet and orange cloud above a digital platform"
           width={1672}
           height={940}
-          className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-right opacity-55 lg:w-[72%] lg:opacity-40"
+          className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-right opacity-55 lg:w-[72%] lg:opacity-15"
         />
         <div className="absolute inset-0 -z-10 bg-hero-fade" />
 
@@ -49,7 +49,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[55%] lg:block" aria-hidden="true">
+          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] lg:block" aria-hidden="true">
             {mounted && (
               <Suspense fallback={null}>
                 <HeroScene />
