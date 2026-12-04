@@ -6,10 +6,15 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
+  ExtrudeGeometry,
   MathUtils,
+  Path,
   QuadraticBezierCurve3,
   ShaderMaterial,
+  Shape,
+  SplineCurve,
   TubeGeometry,
+  Vector2,
   Vector3,
   type Group,
   type Mesh,
@@ -53,6 +58,136 @@ const CAUSTIC_FRAGMENT = /* glsl */ `
   }
 `;
 
+const EXTRUDE_SETTINGS = {
+  depth: 0.14,
+  bevelEnabled: true,
+  bevelThickness: 0.024,
+  bevelSize: 0.02,
+  bevelSegments: 3,
+};
+
+/** Generates a smooth ribbon shape around a sampled 2D spline with optional tapering thickness. */
+function createSplineRibbonShape(
+  controlPts: [number, number][],
+  halfWidthFn: (t: number) => number,
+  segments = 42,
+): Shape {
+  const spline = new SplineCurve(controlPts.map(([x, y]) => new Vector2(x, y)));
+  const pts = spline.getPoints(segments);
+  const leftEdge: Vector2[] = [];
+  const rightEdge: Vector2[] = [];
+
+  for (let i = 0; i < pts.length; i++) {
+    const t = i / (pts.length - 1);
+    const prev = pts[Math.max(0, i - 1)]!;
+    const next = pts[Math.min(pts.length - 1, i + 1)]!;
+    const dir = new Vector2().subVectors(next, prev).normalize();
+    const normal = new Vector2(-dir.y, dir.x);
+    const w = halfWidthFn(t);
+    leftEdge.push(pts[i]!.clone().addScaledVector(normal, w));
+    rightEdge.push(pts[i]!.clone().addScaledVector(normal, -w));
+  }
+
+  const shape = new Shape();
+  shape.moveTo(leftEdge[0]!.x, leftEdge[0]!.y);
+  for (let i = 1; i < leftEdge.length; i++) {
+    shape.lineTo(leftEdge[i]!.x, leftEdge[i]!.y);
+  }
+  for (let i = rightEdge.length - 1; i >= 0; i--) {
+    shape.lineTo(rightEdge[i]!.x, rightEdge[i]!.y);
+  }
+  shape.closePath();
+  return shape;
+}
+
+/** Builds clean 3D extruded geometric AWS letterforms + iconic curved AWS smile & arrowhead. */
+function createAwsEmblemGeometries() {
+  // Letter 'A'
+  const shapeA = new Shape();
+  shapeA.moveTo(-0.31, 0);
+  shapeA.lineTo(-0.18, 0);
+  shapeA.lineTo(-0.12, 0.17);
+  shapeA.lineTo(0.12, 0.17);
+  shapeA.lineTo(0.18, 0);
+  shapeA.lineTo(0.31, 0);
+  shapeA.lineTo(0.075, 0.64);
+  shapeA.lineTo(-0.075, 0.64);
+  shapeA.closePath();
+
+  const holeA = new Path();
+  holeA.moveTo(-0.078, 0.28);
+  holeA.lineTo(0.0, 0.51);
+  holeA.lineTo(0.078, 0.28);
+  holeA.closePath();
+  shapeA.holes.push(holeA);
+
+  // Letter 'W'
+  const shapeW = new Shape();
+  shapeW.moveTo(-0.42, 0.64);
+  shapeW.lineTo(-0.25, 0);
+  shapeW.lineTo(-0.13, 0);
+  shapeW.lineTo(0.0, 0.39);
+  shapeW.lineTo(0.13, 0);
+  shapeW.lineTo(0.25, 0);
+  shapeW.lineTo(0.42, 0.64);
+  shapeW.lineTo(0.295, 0.64);
+  shapeW.lineTo(0.185, 0.21);
+  shapeW.lineTo(0.055, 0.64);
+  shapeW.lineTo(-0.055, 0.64);
+  shapeW.lineTo(-0.185, 0.21);
+  shapeW.lineTo(-0.295, 0.64);
+  shapeW.closePath();
+
+  // Letter 'S' via uniform spline ribbon
+  const shapeS = createSplineRibbonShape(
+    [
+      [0.21, 0.54],
+      [0.06, 0.6],
+      [-0.14, 0.57],
+      [-0.2, 0.45],
+      [-0.08, 0.35],
+      [0.12, 0.29],
+      [0.21, 0.18],
+      [0.12, 0.06],
+      [-0.08, 0.04],
+      [-0.22, 0.11],
+    ],
+    () => 0.055,
+    48,
+  );
+
+  // Iconic AWS curved smile arc sweeping beneath A -> W -> S
+  const smileShape = createSplineRibbonShape(
+    [
+      [-0.98, -0.14],
+      [-0.5, -0.34],
+      [0.0, -0.4],
+      [0.52, -0.33],
+      [0.95, -0.15],
+    ],
+    (t) => 0.022 + Math.sin(t * Math.PI) * 0.032,
+    40,
+  );
+
+  // AWS angled arrowhead at the right end of the smile
+  const arrowShape = new Shape();
+  arrowShape.moveTo(0.78, -0.05);
+  arrowShape.lineTo(1.06, -0.1);
+  arrowShape.lineTo(0.95, -0.34);
+  arrowShape.lineTo(0.89, -0.27);
+  arrowShape.lineTo(0.96, -0.16);
+  arrowShape.lineTo(0.8, -0.13);
+  arrowShape.closePath();
+
+  const geomA = new ExtrudeGeometry(shapeA, EXTRUDE_SETTINGS);
+  const geomW = new ExtrudeGeometry(shapeW, EXTRUDE_SETTINGS);
+  const geomS = new ExtrudeGeometry(shapeS, EXTRUDE_SETTINGS);
+  const geomSmile = new ExtrudeGeometry(smileShape, { ...EXTRUDE_SETTINGS, depth: 0.12 });
+  const geomArrow = new ExtrudeGeometry(arrowShape, { ...EXTRUDE_SETTINGS, depth: 0.12 });
+
+  return { geomA, geomW, geomS, geomSmile, geomArrow };
+}
+
 function HolographicAwsCluster({
   palette,
   reducedMotion,
@@ -64,7 +199,7 @@ function HolographicAwsCluster({
 }) {
   const rootGroup = useRef<Group>(null);
   const cloudGroup = useRef<Group>(null);
-  const innerCore = useRef<Group>(null);
+  const awsLogoGroup = useRef<Group>(null);
   const orbitGroup = useRef<Group>(null);
   const packetRefs = useRef<(Mesh | null)[]>([]);
   const particleRef = useRef<BufferGeometry>(null);
@@ -72,6 +207,7 @@ function HolographicAwsCluster({
   const frames = useRef(0);
 
   const cloudGeometry = useMemo(() => createCloudGeometry(), []);
+  const emblem = useMemo(() => createAwsEmblemGeometries(), []);
   const violetColor = useMemo(() => new Color(palette.violet), [palette.violet]);
   const accentColor = useMemo(() => new Color(palette.accent), [palette.accent]);
 
@@ -109,7 +245,6 @@ function HolographicAwsCluster({
     [],
   );
 
-  // Subtle curved fiber-optic arcs linking orbiting nodes cleanly to cloud center
   const fiberArcs = useMemo(() => {
     return serviceNodes.map((node) => {
       const start = new Vector3(...node.position);
@@ -125,10 +260,15 @@ function HolographicAwsCluster({
   useEffect(() => {
     return () => {
       cloudGeometry.dispose();
+      emblem.geomA.dispose();
+      emblem.geomW.dispose();
+      emblem.geomS.dispose();
+      emblem.geomSmile.dispose();
+      emblem.geomArrow.dispose();
       causticMaterial.dispose();
       for (const arc of fiberArcs) arc.geometry.dispose();
     };
-  }, [cloudGeometry, causticMaterial, fiberArcs]);
+  }, [cloudGeometry, emblem, causticMaterial, fiberArcs]);
 
   const initialParticles = useMemo(() => {
     const positions = new Float32Array(PARTICLE_COUNT * 3);
@@ -159,27 +299,27 @@ function HolographicAwsCluster({
 
     const root = rootGroup.current;
     if (root) {
-      // Smooth max +/- 7 deg cursor tilt
       root.rotation.x = MathUtils.lerp(root.rotation.x, state.pointer.y * 0.12, 0.05);
       root.rotation.y = MathUtils.lerp(root.rotation.y, state.pointer.x * 0.18, 0.05);
     }
 
     const cg = cloudGroup.current;
     if (cg) {
-      cg.position.y = 0.24 + Math.sin(t * 0.75) * 0.07;
-      cg.rotation.y = -0.22 + Math.sin(t * 0.32) * 0.08;
+      cg.position.y = 0.2 + Math.sin(t * 0.75) * 0.07;
+      cg.rotation.y = -0.16 + Math.sin(t * 0.3) * 0.08;
     }
 
-    if (innerCore.current) {
-      innerCore.current.rotation.y = t * 0.35;
-      innerCore.current.rotation.x = Math.sin(t * 0.45) * 0.15;
+    // Subtle counter-float inside the cloud glass for extra parallax depth
+    const lg = awsLogoGroup.current;
+    if (lg) {
+      lg.position.y = -0.14 + Math.sin(t * 1.1) * 0.03;
+      lg.rotation.y = Math.sin(t * 0.45) * 0.08;
     }
 
     if (orbitGroup.current) {
       orbitGroup.current.rotation.y = t * 0.14;
     }
 
-    // Traveling luminous pulses along fiber links
     for (let i = 0; i < fiberArcs.length; i++) {
       const mesh = packetRefs.current[i];
       const arc = fiberArcs[i];
@@ -206,55 +346,98 @@ function HolographicAwsCluster({
   return (
     <group position={[0, -0.02, 0]} scale={1.04}>
       <group ref={rootGroup}>
-        {/* Sculpted Translucent Optical Glass Cloud (no jagged wireframe edges) */}
-        <group ref={cloudGroup} position={[0, 0.2, 0]} rotation={[0, -0.22, -0.02]}>
+        {/* Sculpted Translucent Optical Glass Cloud housing the 3D AWS Emblem */}
+        <group ref={cloudGroup} position={[0, 0.2, 0]} rotation={[0, -0.16, -0.02]}>
           <mesh geometry={cloudGeometry} scale={1.06}>
             <meshPhysicalMaterial
               color={palette.cloud}
               emissive={palette.violet}
-              emissiveIntensity={0.12}
+              emissiveIntensity={0.08}
               metalness={0.04}
-              roughness={0.09}
-              transmission={0.9}
-              thickness={1.55}
-              ior={1.5}
+              roughness={0.08}
+              transmission={0.92}
+              thickness={1.25}
+              ior={1.48}
               clearcoat={1}
-              clearcoatRoughness={0.05}
+              clearcoatRoughness={0.04}
               iridescence={1}
-              iridescenceIOR={1.35}
+              iridescenceIOR={1.32}
               iridescenceThicknessRange={[110, 420]}
               attenuationColor={violetColor}
-              attenuationDistance={2.2}
+              attenuationDistance={2.5}
               transparent
-              opacity={0.76}
+              opacity={0.58}
               depthWrite={false}
             />
           </mesh>
 
-          {/* Suspended Luminous Crystal Core refracting inside the glass cloud */}
-          <group ref={innerCore} position={[0, 0.04, 0]}>
-            <mesh>
-              <octahedronGeometry args={[0.52, 0]} />
-              <meshPhysicalMaterial
-                color={palette.accent}
-                emissive={palette.accent}
-                emissiveIntensity={0.85}
-                roughness={0.14}
-                metalness={0.1}
-                transmission={0.65}
-                thickness={0.7}
-                transparent
-                opacity={0.88}
-              />
-            </mesh>
-            <mesh scale={1.45}>
-              <sphereGeometry args={[0.52, 24, 24]} />
+          {/* Suspended 3D Beveled AWS Logo (Letters + Iconic Smile Arrow) inside the Glass Cloud */}
+          <group ref={awsLogoGroup} position={[-0.02, -0.14, 0.04]} scale={0.98}>
+            {/* Subtle backlit holographic disc halo behind the AWS logo */}
+            <mesh position={[0, 0.12, -0.16]}>
+              <circleGeometry args={[1.05, 48]} />
               <meshBasicMaterial
                 color={palette.violet}
                 transparent
-                opacity={0.18}
+                opacity={0.14}
                 blending={AdditiveBlending}
                 depthWrite={false}
+              />
+            </mesh>
+
+            {/* Letter A */}
+            <mesh geometry={emblem.geomA} position={[-0.72, 0, -0.07]}>
+              <meshPhysicalMaterial
+                color={palette.cloud}
+                emissive={palette.violet}
+                emissiveIntensity={0.35}
+                metalness={0.4}
+                roughness={0.14}
+                clearcoat={1}
+              />
+            </mesh>
+
+            {/* Letter W */}
+            <mesh geometry={emblem.geomW} position={[0.0, 0, -0.07]}>
+              <meshPhysicalMaterial
+                color={palette.cloud}
+                emissive={palette.violet}
+                emissiveIntensity={0.35}
+                metalness={0.4}
+                roughness={0.14}
+                clearcoat={1}
+              />
+            </mesh>
+
+            {/* Letter S */}
+            <mesh geometry={emblem.geomS} position={[0.7, 0, -0.07]}>
+              <meshPhysicalMaterial
+                color={palette.cloud}
+                emissive={palette.violet}
+                emissiveIntensity={0.35}
+                metalness={0.4}
+                roughness={0.14}
+                clearcoat={1}
+              />
+            </mesh>
+
+            {/* Glowing AWS Smile Arrow */}
+            <mesh geometry={emblem.geomSmile} position={[0, 0.02, -0.05]}>
+              <meshStandardMaterial
+                color={palette.accent}
+                emissive={palette.accent}
+                emissiveIntensity={1.15}
+                metalness={0.35}
+                roughness={0.18}
+              />
+            </mesh>
+            <mesh geometry={emblem.geomArrow} position={[0, 0.02, -0.05]}>
+              <meshStandardMaterial
+                color={palette.accent}
+                emissive={palette.accent}
+                emissiveIntensity={1.15}
+                metalness={0.35}
+                roughness={0.18}
               />
             </mesh>
           </group>
