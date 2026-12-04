@@ -43,7 +43,7 @@ export function AwsServicesContent() {
         <div className="absolute inset-0 -z-10 bg-nebula-gradient opacity-40" />
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_76%_48%,color-mix(in_oklab,var(--nebula)_24%,transparent),color-mix(in_oklab,var(--brand)_8%,transparent)_34%,transparent_64%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-b from-transparent to-background" />
-        <div className="container-site grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="container-site grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[0.94fr_1.06fr]">
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-brand">AWS Partner · EcoCloud Tech</p>
             <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-tight text-heading sm:text-5xl">Our AWS Services</h1>
@@ -54,7 +54,7 @@ export function AwsServicesContent() {
             </div>
           </div>
 
-          <div className="relative hidden h-[360px] w-full lg:block xl:h-[400px]" aria-hidden="true">
+          <div className="relative hidden h-[460px] w-full lg:block xl:h-[540px] lg:-mr-4" aria-hidden="true">
             {mounted && (
               <Suspense fallback={null}>
                 <AwsHologramScene />

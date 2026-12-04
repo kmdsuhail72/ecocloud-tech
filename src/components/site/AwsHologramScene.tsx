@@ -96,9 +96,9 @@ function HolographicAwsCluster({
     () =>
       Array.from({ length: SERVICE_NODE_COUNT }, (_, i) => {
         const angle = (i / SERVICE_NODE_COUNT) * Math.PI * 2;
-        const radius = 2.18;
+        const radius = 2.48;
         return {
-          position: [Math.cos(angle) * radius, Math.sin(angle * 2) * 0.32, Math.sin(angle) * radius] as [
+          position: [Math.cos(angle) * radius, Math.sin(angle * 2) * 0.36, Math.sin(angle) * radius] as [
             number,
             number,
             number,
@@ -204,11 +204,11 @@ function HolographicAwsCluster({
   });
 
   return (
-    <group position={[0, -0.04, 0]}>
+    <group position={[0, -0.02, 0]} scale={1.04}>
       <group ref={rootGroup}>
         {/* Sculpted Translucent Optical Glass Cloud (no jagged wireframe edges) */}
-        <group ref={cloudGroup} position={[0, 0.24, 0]} rotation={[0, -0.22, -0.02]}>
-          <mesh geometry={cloudGeometry} scale={0.78}>
+        <group ref={cloudGroup} position={[0, 0.2, 0]} rotation={[0, -0.22, -0.02]}>
+          <mesh geometry={cloudGeometry} scale={1.06}>
             <meshPhysicalMaterial
               color={palette.cloud}
               emissive={palette.violet}
@@ -216,7 +216,7 @@ function HolographicAwsCluster({
               metalness={0.04}
               roughness={0.09}
               transmission={0.9}
-              thickness={1.45}
+              thickness={1.55}
               ior={1.5}
               clearcoat={1}
               clearcoatRoughness={0.05}
@@ -234,7 +234,7 @@ function HolographicAwsCluster({
           {/* Suspended Luminous Crystal Core refracting inside the glass cloud */}
           <group ref={innerCore} position={[0, 0.04, 0]}>
             <mesh>
-              <octahedronGeometry args={[0.42, 0]} />
+              <octahedronGeometry args={[0.52, 0]} />
               <meshPhysicalMaterial
                 color={palette.accent}
                 emissive={palette.accent}
@@ -248,7 +248,7 @@ function HolographicAwsCluster({
               />
             </mesh>
             <mesh scale={1.45}>
-              <sphereGeometry args={[0.42, 24, 24]} />
+              <sphereGeometry args={[0.52, 24, 24]} />
               <meshBasicMaterial
                 color={palette.violet}
                 transparent
@@ -261,13 +261,13 @@ function HolographicAwsCluster({
         </group>
 
         {/* Two Delicate Orbital Rings + Smooth Glass AWS Service Nodes & Fiber Arcs */}
-        <group ref={orbitGroup} position={[0, 0.22, 0]} rotation={[0.2, 0, -0.1]}>
+        <group ref={orbitGroup} position={[0, 0.2, 0]} rotation={[0.2, 0, -0.1]}>
           <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[2.18, 0.008, 12, 140]} />
+            <torusGeometry args={[2.48, 0.009, 12, 140]} />
             <meshBasicMaterial color={palette.violet} transparent opacity={0.38} blending={AdditiveBlending} depthWrite={false} />
           </mesh>
           <mesh rotation={[Math.PI / 2.4, 0.42, 0]}>
-            <torusGeometry args={[1.86, 0.007, 12, 130]} />
+            <torusGeometry args={[2.14, 0.008, 12, 130]} />
             <meshBasicMaterial color={palette.accent} transparent opacity={0.34} blending={AdditiveBlending} depthWrite={false} />
           </mesh>
 
@@ -352,7 +352,7 @@ export default function AwsHologramScene() {
   return (
     <div ref={wrapper} className="h-full w-full">
       {palette && (
-        <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0.2, 6.4], fov: 40 }} gl={{ antialias: true, alpha: true }}>
+        <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0.14, 5.8], fov: 44 }} gl={{ antialias: true, alpha: true }}>
           <ambientLight intensity={0.65} color={palette.cloud} />
           <directionalLight position={[4, 5, 4]} intensity={1.9} color={palette.cloud} />
           <pointLight position={[-4.5, 1.8, 2.5]} intensity={16} distance={20} color={palette.violet} />
