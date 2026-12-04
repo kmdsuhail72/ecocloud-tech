@@ -40,8 +40,9 @@ export function AwsServicesContent() {
   return (
     <>
       <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-nebula-gradient opacity-60" />
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_76%_50%,color-mix(in_oklab,var(--nebula)_26%,transparent),transparent_44%)]" />
+        <div className="absolute inset-0 -z-10 bg-nebula-gradient opacity-40" />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_76%_48%,color-mix(in_oklab,var(--nebula)_24%,transparent),color-mix(in_oklab,var(--brand)_8%,transparent)_34%,transparent_64%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-b from-transparent to-background" />
         <div className="container-site grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-brand">AWS Partner · EcoCloud Tech</p>

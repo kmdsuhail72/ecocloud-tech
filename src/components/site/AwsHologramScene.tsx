@@ -1,11 +1,57 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import { useEffect, useMemo, useRef } from "react";
-import { AdditiveBlending, BufferAttribute, BufferGeometry, DoubleSide, type Group, type Mesh } from "three";
+import {
+  AdditiveBlending,
+  BufferAttribute,
+  BufferGeometry,
+  Color,
+  MathUtils,
+  QuadraticBezierCurve3,
+  ShaderMaterial,
+  TubeGeometry,
+  Vector3,
+  type Group,
+  type Mesh,
+} from "three";
 import { createCloudGeometry, useScenePaletteAndMotion, type ScenePalette } from "./cloudSceneUtils";
 
 const SERVICE_NODE_COUNT = 6;
-const PARTICLE_COUNT = 64;
+const PARTICLE_COUNT = 44;
+
+const CAUSTIC_VERTEX = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const CAUSTIC_FRAGMENT = /* glsl */ `
+  uniform float uTime;
+  uniform vec3 uViolet;
+  uniform vec3 uAccent;
+  varying vec2 vUv;
+
+  void main() {
+    vec2 centered = (vUv - vec2(0.5)) * 2.0;
+    float dist = length(centered);
+    if (dist > 1.0) discard;
+
+    float t = uTime * (6.2831853 / 12.0);
+    float angle = atan(centered.y, centered.x);
+
+    float rippleA = sin(dist * 9.0 - t + sin(angle * 3.0 + t * 0.4) * 0.55);
+    float rippleB = cos(dist * 13.0 + t * 0.7 - cos(angle * 4.0 - t * 0.35) * 0.45);
+    float caustic = pow(clamp((rippleA * 0.5 + rippleB * 0.5) * 0.5 + 0.5, 0.0, 1.0), 3.0);
+
+    float fade = smoothstep(1.0, 0.12, dist) * smoothstep(0.02, 0.25, dist);
+    float alpha = (0.08 + caustic * 0.34) * fade;
+
+    vec3 col = mix(uViolet, uAccent, 0.28 + 0.32 * sin(angle * 2.0 + t * 0.5));
+    gl_FragColor = vec4(col * alpha, alpha);
+  }
+`;
 
 function HolographicAwsCluster({
   palette,
@@ -16,21 +62,79 @@ function HolographicAwsCluster({
   reducedMotion: boolean;
   onReady: () => void;
 }) {
+  const rootGroup = useRef<Group>(null);
   const cloudGroup = useRef<Group>(null);
+  const innerCore = useRef<Group>(null);
   const orbitGroup = useRef<Group>(null);
-  const scanRing = useRef<Mesh>(null);
+  const packetRefs = useRef<(Mesh | null)[]>([]);
   const particleRef = useRef<BufferGeometry>(null);
   const elapsed = useRef(0);
   const frames = useRef(0);
 
   const cloudGeometry = useMemo(() => createCloudGeometry(), []);
-  useEffect(() => () => cloudGeometry.dispose(), [cloudGeometry]);
+  const violetColor = useMemo(() => new Color(palette.violet), [palette.violet]);
+  const accentColor = useMemo(() => new Color(palette.accent), [palette.accent]);
+
+  const causticMaterial = useMemo(
+    () =>
+      new ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uViolet: { value: violetColor },
+          uAccent: { value: accentColor },
+        },
+        vertexShader: CAUSTIC_VERTEX,
+        fragmentShader: CAUSTIC_FRAGMENT,
+        transparent: true,
+        blending: AdditiveBlending,
+        depthWrite: false,
+      }),
+    [violetColor, accentColor],
+  );
+
+  const serviceNodes = useMemo(
+    () =>
+      Array.from({ length: SERVICE_NODE_COUNT }, (_, i) => {
+        const angle = (i / SERVICE_NODE_COUNT) * Math.PI * 2;
+        const radius = 2.18;
+        return {
+          position: [Math.cos(angle) * radius, Math.sin(angle * 2) * 0.32, Math.sin(angle) * radius] as [
+            number,
+            number,
+            number,
+          ],
+          isAccent: i % 2 === 0,
+        };
+      }),
+    [],
+  );
+
+  // Subtle curved fiber-optic arcs linking orbiting nodes cleanly to cloud center
+  const fiberArcs = useMemo(() => {
+    return serviceNodes.map((node) => {
+      const start = new Vector3(...node.position);
+      const end = new Vector3(node.position[0] * 0.18, 0.1, node.position[2] * 0.18);
+      const mid = start.clone().lerp(end, 0.5);
+      mid.y += 0.35;
+      const curve = new QuadraticBezierCurve3(start, mid, end);
+      const geometry = new TubeGeometry(curve, 22, 0.006, 6, false);
+      return { curve, geometry, isAccent: node.isAccent };
+    });
+  }, [serviceNodes]);
+
+  useEffect(() => {
+    return () => {
+      cloudGeometry.dispose();
+      causticMaterial.dispose();
+      for (const arc of fiberArcs) arc.geometry.dispose();
+    };
+  }, [cloudGeometry, causticMaterial, fiberArcs]);
 
   const initialParticles = useMemo(() => {
     const positions = new Float32Array(PARTICLE_COUNT * 3);
     for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const angle = (i / PARTICLE_COUNT) * Math.PI * 2 * 3.7;
-      const radius = 0.55 + ((i * 17) % 100) / 70;
+      const angle = (i / PARTICLE_COUNT) * Math.PI * 2 * 3.1;
+      const radius = 0.75 + ((i * 23) % 100) / 56;
       positions[i * 3] = Math.cos(angle) * radius;
       positions[i * 3 + 1] = -1.45 + ((i * 29) % 100) / 34;
       positions[i * 3 + 2] = Math.sin(angle) * radius;
@@ -44,19 +148,6 @@ function HolographicAwsCluster({
     geom.setAttribute("position", new BufferAttribute(initialParticles.slice(), 3));
   }, [initialParticles]);
 
-  const serviceNodes = useMemo(
-    () =>
-      Array.from({ length: SERVICE_NODE_COUNT }, (_, i) => {
-        const angle = (i / SERVICE_NODE_COUNT) * Math.PI * 2;
-        const radius = 2.35;
-        return {
-          position: [Math.cos(angle) * radius, Math.sin(angle * 2) * 0.38, Math.sin(angle) * radius] as [number, number, number],
-          isAccent: i % 2 === 0,
-        };
-      }),
-    [],
-  );
-
   useFrame((state, delta) => {
     frames.current += 1;
     if (frames.current === 3) onReady();
@@ -64,33 +155,47 @@ function HolographicAwsCluster({
     const dt = Math.min(delta, 0.05);
     if (reducedMotion) return;
     elapsed.current += dt;
+    const t = elapsed.current;
+
+    const root = rootGroup.current;
+    if (root) {
+      // Smooth max +/- 7 deg cursor tilt
+      root.rotation.x = MathUtils.lerp(root.rotation.x, state.pointer.y * 0.12, 0.05);
+      root.rotation.y = MathUtils.lerp(root.rotation.y, state.pointer.x * 0.18, 0.05);
+    }
 
     const cg = cloudGroup.current;
     if (cg) {
-      cg.position.y = 0.25 + Math.sin(elapsed.current * 0.9) * 0.1;
-      cg.rotation.y += (-0.28 + state.pointer.x * 0.28 + Math.sin(elapsed.current * 0.4) * 0.1 - cg.rotation.y) * (1 - Math.exp(-3 * dt));
-      cg.rotation.x += (state.pointer.y * 0.14 - cg.rotation.x) * (1 - Math.exp(-3 * dt));
+      cg.position.y = 0.24 + Math.sin(t * 0.75) * 0.07;
+      cg.rotation.y = -0.22 + Math.sin(t * 0.32) * 0.08;
     }
 
-    const og = orbitGroup.current;
-    if (og) {
-      og.rotation.y = elapsed.current * 0.28;
+    if (innerCore.current) {
+      innerCore.current.rotation.y = t * 0.35;
+      innerCore.current.rotation.x = Math.sin(t * 0.45) * 0.15;
     }
 
-    const sr = scanRing.current;
-    if (sr) {
-      const sweep = Math.sin(elapsed.current * 1.45);
-      sr.position.y = sweep * 0.95;
-      const pulse = 1 + (1 - Math.abs(sweep)) * 0.18;
-      sr.scale.set(pulse, pulse, 1);
+    if (orbitGroup.current) {
+      orbitGroup.current.rotation.y = t * 0.14;
     }
+
+    // Traveling luminous pulses along fiber links
+    for (let i = 0; i < fiberArcs.length; i++) {
+      const mesh = packetRefs.current[i];
+      const arc = fiberArcs[i];
+      if (!mesh || !arc) continue;
+      const progress = (t * (0.24 + (i % 3) * 0.06) + i * 0.18) % 1;
+      arc.curve.getPointAt(progress, mesh.position);
+    }
+
+    causticMaterial.uniforms["uTime"]!.value = t;
 
     const posAttr = particleRef.current?.getAttribute("position") as BufferAttribute | undefined;
     if (posAttr) {
       const arr = posAttr.array as Float32Array;
       for (let i = 0; i < PARTICLE_COUNT; i++) {
         const idx = i * 3 + 1;
-        let y = (arr[idx] ?? 0) + dt * (0.35 + (i % 4) * 0.08);
+        let y = (arr[idx] ?? 0) + dt * (0.12 + (i % 4) * 0.03);
         if (y > 1.75) y = -1.45;
         arr[idx] = y;
       }
@@ -99,126 +204,140 @@ function HolographicAwsCluster({
   });
 
   return (
-    <group position={[0, -0.05, 0]}>
-      {/* Holographic cloud silhouette + wireframe shell */}
-      <group ref={cloudGroup} position={[0, 0.25, 0]} rotation={[0, -0.28, -0.03]}>
-        <mesh geometry={cloudGeometry} scale={0.76}>
-          <meshPhysicalMaterial
-            color={palette.cloud}
-            emissive={palette.violet}
-            emissiveIntensity={0.48}
-            metalness={0.2}
-            roughness={0.14}
-            transmission={0.38}
-            thickness={0.85}
-            ior={1.5}
-            clearcoat={1}
-            iridescence={1}
-            iridescenceIOR={1.8}
-            transparent
-            opacity={0.86}
-          />
-        </mesh>
+    <group position={[0, -0.04, 0]}>
+      <group ref={rootGroup}>
+        {/* Sculpted Translucent Optical Glass Cloud (no jagged wireframe edges) */}
+        <group ref={cloudGroup} position={[0, 0.24, 0]} rotation={[0, -0.22, -0.02]}>
+          <mesh geometry={cloudGeometry} scale={0.78}>
+            <meshPhysicalMaterial
+              color={palette.cloud}
+              emissive={palette.violet}
+              emissiveIntensity={0.12}
+              metalness={0.04}
+              roughness={0.09}
+              transmission={0.9}
+              thickness={1.45}
+              ior={1.5}
+              clearcoat={1}
+              clearcoatRoughness={0.05}
+              iridescence={1}
+              iridescenceIOR={1.35}
+              iridescenceThicknessRange={[110, 420]}
+              attenuationColor={violetColor}
+              attenuationDistance={2.2}
+              transparent
+              opacity={0.76}
+              depthWrite={false}
+            />
+          </mesh>
 
-        <mesh geometry={cloudGeometry} scale={0.785}>
-          <meshBasicMaterial
-            color={palette.cloud}
-            wireframe
-            transparent
-            opacity={0.34}
-            blending={AdditiveBlending}
-            depthWrite={false}
-          />
-        </mesh>
-
-        {/* Sweeping holographic scan ring */}
-        <mesh ref={scanRing} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.65, 0.015, 10, 96]} />
-          <meshBasicMaterial
-            color={palette.accent}
-            transparent
-            opacity={0.85}
-            blending={AdditiveBlending}
-            depthWrite={false}
-          />
-        </mesh>
-      </group>
-
-      {/* Orbiting AWS service hologram nodes */}
-      <group ref={orbitGroup} position={[0, 0.22, 0]} rotation={[0.24, 0, -0.14]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[2.35, 0.012, 10, 120]} />
-          <meshBasicMaterial color={palette.violet} transparent opacity={0.55} blending={AdditiveBlending} depthWrite={false} />
-        </mesh>
-        <mesh rotation={[Math.PI / 2.4, 0.45, 0]}>
-          <torusGeometry args={[2.05, 0.009, 8, 100]} />
-          <meshBasicMaterial color={palette.accent} transparent opacity={0.45} blending={AdditiveBlending} depthWrite={false} />
-        </mesh>
-
-        {serviceNodes.map((node, index) => (
-          <group key={index} position={node.position}>
+          {/* Suspended Luminous Crystal Core refracting inside the glass cloud */}
+          <group ref={innerCore} position={[0, 0.04, 0]}>
             <mesh>
-              <octahedronGeometry args={[0.14, 0]} />
-              <meshStandardMaterial
-                color={node.isAccent ? palette.accent : palette.cloud}
-                emissive={node.isAccent ? palette.accent : palette.violet}
-                emissiveIntensity={1.4}
-                metalness={0.5}
-                roughness={0.2}
+              <octahedronGeometry args={[0.42, 0]} />
+              <meshPhysicalMaterial
+                color={palette.accent}
+                emissive={palette.accent}
+                emissiveIntensity={0.85}
+                roughness={0.14}
+                metalness={0.1}
+                transmission={0.65}
+                thickness={0.7}
+                transparent
+                opacity={0.88}
               />
             </mesh>
             <mesh scale={1.45}>
-              <octahedronGeometry args={[0.14, 0]} />
+              <sphereGeometry args={[0.42, 24, 24]} />
               <meshBasicMaterial
-                color={node.isAccent ? palette.accent : palette.violet}
-                wireframe
+                color={palette.violet}
                 transparent
-                opacity={0.45}
+                opacity={0.18}
                 blending={AdditiveBlending}
                 depthWrite={false}
               />
             </mesh>
           </group>
-        ))}
-      </group>
+        </group>
 
-      {/* Hologram projector cone & concentric emitter rings */}
-      <mesh position={[0, -0.55, 0]}>
-        <cylinderGeometry args={[1.85, 0.65, 1.75, 48, 1, true]} />
-        <meshBasicMaterial
-          color={palette.violet}
-          transparent
-          opacity={0.08}
-          side={DoubleSide}
-          blending={AdditiveBlending}
-          depthWrite={false}
-        />
-      </mesh>
+        {/* Two Delicate Orbital Rings + Smooth Glass AWS Service Nodes & Fiber Arcs */}
+        <group ref={orbitGroup} position={[0, 0.22, 0]} rotation={[0.2, 0, -0.1]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[2.18, 0.008, 12, 140]} />
+            <meshBasicMaterial color={palette.violet} transparent opacity={0.38} blending={AdditiveBlending} depthWrite={false} />
+          </mesh>
+          <mesh rotation={[Math.PI / 2.4, 0.42, 0]}>
+            <torusGeometry args={[1.86, 0.007, 12, 130]} />
+            <meshBasicMaterial color={palette.accent} transparent opacity={0.34} blending={AdditiveBlending} depthWrite={false} />
+          </mesh>
 
-      {[
-        { y: -1.42, radius: 1.75, tube: 0.016, color: palette.accent, opacity: 0.75 },
-        { y: -1.45, radius: 1.25, tube: 0.012, color: palette.violet, opacity: 0.65 },
-        { y: -1.48, radius: 0.72, tube: 0.01, color: palette.cloud, opacity: 0.7 },
-      ].map((ring, i) => (
-        <mesh key={i} position={[0, ring.y, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[ring.radius, ring.tube, 8, 96]} />
-          <meshBasicMaterial color={ring.color} transparent opacity={ring.opacity} blending={AdditiveBlending} depthWrite={false} />
+          {fiberArcs.map((arc, i) => (
+            <group key={i}>
+              <mesh geometry={arc.geometry}>
+                <meshBasicMaterial
+                  color={arc.isAccent ? palette.accent : palette.violet}
+                  transparent
+                  opacity={0.28}
+                  blending={AdditiveBlending}
+                  depthWrite={false}
+                />
+              </mesh>
+              <mesh
+                ref={(el) => {
+                  packetRefs.current[i] = el;
+                }}
+              >
+                <sphereGeometry args={[0.032, 10, 10]} />
+                <meshBasicMaterial
+                  color={arc.isAccent ? palette.accent : palette.cloud}
+                  transparent
+                  opacity={0.9}
+                  blending={AdditiveBlending}
+                  depthWrite={false}
+                />
+              </mesh>
+            </group>
+          ))}
+
+          {serviceNodes.map((node, index) => (
+            <group key={index} position={node.position}>
+              <mesh>
+                <octahedronGeometry args={[0.13, 0]} />
+                <meshPhysicalMaterial
+                  color={node.isAccent ? palette.accent : palette.cloud}
+                  emissive={node.isAccent ? palette.accent : palette.violet}
+                  emissiveIntensity={0.65}
+                  roughness={0.12}
+                  metalness={0.1}
+                  transmission={0.75}
+                  thickness={0.5}
+                  clearcoat={1}
+                />
+              </mesh>
+            </group>
+          ))}
+        </group>
+
+        {/* Diffused Caustic Light Floor Shader below the cloud */}
+        <mesh position={[0, -1.42, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[5.2, 5.2]} />
+          <primitive object={causticMaterial} attach="material" />
         </mesh>
-      ))}
 
-      {/* Rising holographic data particles */}
-      <points>
-        <bufferGeometry ref={particleRef} />
-        <pointsMaterial
-          color={palette.cloud}
-          size={0.042}
-          transparent
-          opacity={0.72}
-          blending={AdditiveBlending}
-          depthWrite={false}
-          sizeAttenuation
-        />
-      </points>
+        {/* Subtle drifting ambient dust motes */}
+        <points>
+          <bufferGeometry ref={particleRef} />
+          <pointsMaterial
+            color={palette.cloud}
+            size={0.022}
+            transparent
+            opacity={0.36}
+            blending={AdditiveBlending}
+            depthWrite={false}
+            sizeAttenuation
+          />
+        </points>
+      </group>
     </group>
   );
 }
@@ -233,20 +352,20 @@ export default function AwsHologramScene() {
   return (
     <div ref={wrapper} className="h-full w-full">
       {palette && (
-        <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0.25, 6.8], fov: 42 }} gl={{ antialias: true, alpha: true }}>
-          <ambientLight intensity={0.75} />
-          <directionalLight position={[4, 5, 3]} intensity={2.2} color={palette.cloud} />
-          <pointLight position={[-4, 1.5, 2]} intensity={36} color={palette.violet} />
-          <pointLight position={[3, -1.5, 3]} intensity={28} color={palette.accent} />
+        <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0.2, 6.4], fov: 40 }} gl={{ antialias: true, alpha: true }}>
+          <ambientLight intensity={0.65} color={palette.cloud} />
+          <directionalLight position={[4, 5, 4]} intensity={1.9} color={palette.cloud} />
+          <pointLight position={[-4.5, 1.8, 2.5]} intensity={16} distance={20} color={palette.violet} />
+          <pointLight position={[4, -1.5, 2.5]} intensity={14} distance={20} color={palette.accent} />
           <HolographicAwsCluster
             palette={palette}
             reducedMotion={reducedMotion}
             onReady={() => wrapper.current?.setAttribute("data-scene-ready", "true")}
           />
           <Environment resolution={256}>
-            <Lightformer intensity={2.6} position={[0, 5, -2]} scale={[10, 10, 1]} />
-            <Lightformer intensity={2.4} color={palette.violet} position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[20, 1, 1]} />
-            <Lightformer intensity={2.2} color={palette.accent} position={[5, -1, -1]} rotation-y={-Math.PI / 2} scale={[20, 1, 1]} />
+            <Lightformer intensity={2.4} color={palette.cloud} position={[0, 5, -2]} scale={[10, 10, 1]} />
+            <Lightformer intensity={2.0} color={palette.violet} position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[18, 1.4, 1]} />
+            <Lightformer intensity={1.8} color={palette.accent} position={[5, -1, -1]} rotation-y={-Math.PI / 2} scale={[18, 1.4, 1]} />
           </Environment>
         </Canvas>
       )}

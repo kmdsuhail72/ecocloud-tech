@@ -276,34 +276,23 @@ function HolographicCloudWorld({
 
   return (
     <group ref={rootGroup} position={[0, 0.52, 0]} rotation={[0, -0.18, -0.02]}>
-      {/* Large translucent holographic outer cloud shell */}
+      {/* Translucent optical glass outer cloud shell */}
       <mesh geometry={cloudGeometry} scale={1.18}>
         <meshPhysicalMaterial
           color={palette.cloud}
           emissive={palette.violet}
-          emissiveIntensity={0.28}
-          metalness={0.12}
-          roughness={0.08}
-          transmission={0.72}
-          thickness={0.55}
-          ior={1.38}
+          emissiveIntensity={0.14}
+          metalness={0.05}
+          roughness={0.09}
+          transmission={0.86}
+          thickness={1.1}
+          ior={1.48}
           clearcoat={1}
+          clearcoatRoughness={0.05}
           iridescence={1}
-          iridescenceIOR={1.85}
+          iridescenceIOR={1.38}
           transparent
-          opacity={0.32}
-          depthWrite={false}
-        />
-      </mesh>
-
-      {/* Holographic wireframe silhouette contour */}
-      <mesh geometry={cloudGeometry} scale={1.205}>
-        <meshBasicMaterial
-          color={palette.cloud}
-          wireframe
-          transparent
-          opacity={0.26}
-          blending={AdditiveBlending}
+          opacity={0.4}
           depthWrite={false}
         />
       </mesh>
