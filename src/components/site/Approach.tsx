@@ -1,7 +1,12 @@
 import { useState } from "react";
-import { BadgeCheck, ChevronLeft, ChevronRight, Leaf, PiggyBank, PencilRuler, Quote, Rocket, SearchCheck, Settings2, ShieldCheck, Star, TrendingUp, Award } from "lucide-react";
+import { ChevronLeft, ChevronRight, PencilRuler, Quote, Rocket, SearchCheck, Settings2, Star, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import avatarImg from "@/assets/avatar-rahul.jpg";
+import awsPartnerIcon from "@/assets/aws-icons/aws-partner.svg";
+import awsIamIcon from "@/assets/aws-icons/aws-iam.svg";
+import awsSecurityIcon from "@/assets/aws-icons/aws-security.svg";
+import awsCostIcon from "@/assets/aws-icons/aws-cost.svg";
+import awsGreenIcon from "@/assets/aws-icons/aws-migration.svg";
 import certAiPractitioner from "@/assets/certifications/aws-ai-practitioner.png";
 import certDeveloperAssociate from "@/assets/certifications/aws-developer-associate.png";
 import certSecuritySpecialty from "@/assets/certifications/aws-security-specialty.png";
@@ -64,11 +69,11 @@ const TESTIMONIALS = [
 ];
 
 const CREDENTIALS = [
-  { icon: Award, label: "AWS Partner", dark: true },
-  { icon: BadgeCheck, label: "AWS Certified Experts", dark: false },
-  { icon: ShieldCheck, label: "Security First", dark: true },
-  { icon: PiggyBank, label: "Cost Optimization", dark: false },
-  { icon: Leaf, label: "Sustainable Cloud", dark: true },
+  { iconSrc: awsPartnerIcon, label: "AWS Partner", wide: true },
+  { iconSrc: awsIamIcon, label: "AWS Certified Experts", wide: false },
+  { iconSrc: awsSecurityIcon, label: "Security First", wide: false },
+  { iconSrc: awsCostIcon, label: "Cost Optimization", wide: false },
+  { iconSrc: awsGreenIcon, label: "Sustainable Cloud", wide: false },
 ];
 
 const AWS_CERTIFICATIONS = [
@@ -137,11 +142,18 @@ export function TestimonialsCredentials() {
             Certified people, proven processes and a security-first, sustainability-minded approach on every engagement.
           </p>
           <ul className="mt-10 grid grid-cols-3 gap-6 sm:grid-cols-5">
-            {CREDENTIALS.map(({ icon: Icon, label, dark }) => (
+            {CREDENTIALS.map(({ iconSrc, label, wide }) => (
               <li key={label} className="flex flex-col items-center text-center">
-                <span className={cn("hexagon flex h-24 w-[84px] items-center justify-center p-[3px] transition-transform hover:scale-105", dark ? "bg-brand" : "bg-navy")}>
-                  <span className={cn("hexagon flex h-full w-full items-center justify-center", dark ? "bg-navy text-brand" : "bg-brand text-primary-foreground")}>
-                    <Icon className="h-8 w-8" />
+                <span className="hexagon flex h-24 w-[84px] items-center justify-center bg-brand p-[3px] transition-transform hover:scale-105">
+                  <span className="hexagon flex h-full w-full items-center justify-center bg-navy">
+                    <img
+                      src={iconSrc}
+                      alt=""
+                      width={48}
+                      height={48}
+                      loading="lazy"
+                      className={cn("object-contain", wide ? "h-9 w-12" : "h-10 w-10 rounded-lg")}
+                    />
                   </span>
                 </span>
                 <span className="mt-3 text-xs font-semibold leading-tight text-heading">{label}</span>
