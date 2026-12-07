@@ -1,26 +1,29 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ChartLine, CircleCheck, Globe, Workflow } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "./SectionHeading";
 import dashboardImg from "@/assets/laptop-dashboard.jpg";
+import awsCloudFrontIcon from "@/assets/aws-icons/aws-cloudfront.svg";
+import awsAthenaIcon from "@/assets/aws-icons/aws-athena.svg";
+import awsStepFunctionsIcon from "@/assets/aws-icons/aws-step-functions.svg";
 
 const SOLUTIONS = [
   {
-    id: "web-platforms", icon: Globe, title: "Web Platforms",
+    id: "web-platforms", iconSrc: awsCloudFrontIcon, iconAlt: "Amazon CloudFront Web Platforms icon", title: "Web Platforms",
     intro: "Build a dependable digital foundation for your customers and your team.",
     text: "From customer portals to business applications, we design AWS platforms that adapt to demand, protect your data and support faster releases.",
     outcomes: ["Keep customer-facing applications available", "Scale capacity as traffic changes", "Release updates with automated delivery pipelines"],
     tools: "Amazon EC2 · Amazon ECS · Amazon RDS · Amazon CloudFront",
   },
   {
-    id: "data-analytics", icon: ChartLine, title: "Data & Analytics",
+    id: "data-analytics", iconSrc: awsAthenaIcon, iconAlt: "Amazon Athena Data & Analytics icon", title: "Data & Analytics",
     intro: "Turn scattered business data into a clearer view of performance.",
     text: "Bring your data together with secure storage, reliable pipelines and reporting that helps teams make informed decisions across the business.",
     outcomes: ["Connect data from different business systems", "Reduce manual reporting and reconciliation", "Track the metrics that matter to your team"],
     tools: "Amazon S3 · AWS Glue · Amazon Athena · Amazon QuickSight",
   },
   {
-    id: "process-automation", icon: Workflow, title: "Process Automation",
+    id: "process-automation", iconSrc: awsStepFunctionsIcon, iconAlt: "AWS Step Functions Process Automation icon", title: "Process Automation",
     intro: "Give your people more time for work that makes a difference.",
     text: "Replace repetitive handoffs with connected workflows, event-driven services and integrations tailored to the way your business operates.",
     outcomes: ["Automate routine tasks and approvals", "Connect applications without manual handoffs", "Track workflow progress and handle exceptions"],
@@ -48,9 +51,16 @@ export function BusinessSolutionsContent() {
       <section className="container-site py-16">
         <SectionHeading title="Built Around Your Business" sub="Start with the challenge. Choose the technology that fits." />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {SOLUTIONS.map(({ id, icon: Icon, title, intro }) => (
-            <article key={id} className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-card">
-              <Icon className="h-8 w-8 text-brand-deep" />
+          {SOLUTIONS.map(({ id, iconSrc, iconAlt, title, intro }) => (
+            <article key={id} className="group flex flex-col rounded-lg border border-border bg-card p-6 shadow-card">
+              <img
+                src={iconSrc}
+                alt={iconAlt}
+                width={48}
+                height={48}
+                loading="lazy"
+                className="h-12 w-12 rounded-xl shadow-sm transition-transform duration-200 group-hover:scale-105"
+              />
               <h2 className="mt-5 text-xl font-bold tracking-normal">{title}</h2>
               <p className="mb-6 mt-3 leading-relaxed text-muted-foreground">{intro}</p>
               <Button variant="outline-brand" asChild className="mt-auto self-start"><Link to="/business-solutions" hash={id}>Explore solution <ArrowRight /></Link></Button>
@@ -61,10 +71,20 @@ export function BusinessSolutionsContent() {
 
       <section className="bg-secondary">
         <div className="container-site divide-y divide-border">
-          {SOLUTIONS.map(({ id, icon: Icon, title, text, outcomes, tools }, index) => (
+          {SOLUTIONS.map(({ id, iconSrc, iconAlt, title, text, outcomes, tools }, index) => (
             <article key={id} id={id} className="grid scroll-mt-24 gap-8 py-14 md:grid-cols-2 md:gap-16">
               <div>
-                <div className="flex items-center gap-3 text-brand-deep"><Icon className="h-6 w-6" /><span className="text-sm font-bold">0{index + 1}</span></div>
+                <div className="flex items-center gap-3 text-brand-deep">
+                  <img
+                    src={iconSrc}
+                    alt={iconAlt}
+                    width={32}
+                    height={32}
+                    loading="lazy"
+                    className="h-8 w-8 rounded-lg shadow-sm"
+                  />
+                  <span className="text-sm font-bold">0{index + 1}</span>
+                </div>
                 <h2 className="mt-4 text-3xl font-extrabold tracking-normal">{title}</h2>
                 <p className="mt-4 leading-relaxed text-muted-foreground">{text}</p>
               </div>
