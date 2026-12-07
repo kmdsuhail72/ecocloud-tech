@@ -159,7 +159,6 @@ function HolographicCloudWorld({
 }) {
   const rootGroup = useRef<Group>(null);
   const globeGroup = useRef<Group>(null);
-  const scanRing = useRef<Mesh>(null);
   const packetRefs = useRef<(Mesh | null)[]>([]);
   const particleGeom = useRef<BufferGeometry>(null);
   const elapsed = useRef(0);
@@ -244,14 +243,6 @@ function HolographicCloudWorld({
       gg.rotation.y = elapsed.current * 0.24;
     }
 
-    const sr = scanRing.current;
-    if (sr) {
-      const sweep = Math.sin(elapsed.current * 1.25);
-      sr.position.y = sweep * 1.1;
-      const pulse = 1 + (1 - Math.abs(sweep)) * 0.14;
-      sr.scale.set(pulse, pulse, 1);
-    }
-
     // Animate glowing packets along the world network arcs
     for (let i = 0; i < networkArcs.length; i++) {
       const mesh = packetRefs.current[i];
@@ -327,7 +318,7 @@ function HolographicCloudWorld({
         {/* Latitude/longitude orbital rings */}
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[GLOBE_RADIUS * 1.14, 0.008, 8, 96]} />
-          <meshBasicMaterial color={palette.accent} transparent opacity={0.6} blending={AdditiveBlending} depthWrite={false} />
+          <meshBasicMaterial color={palette.cloud} transparent opacity={0.45} blending={AdditiveBlending} depthWrite={false} />
         </mesh>
         <mesh rotation={[0.45, Math.PI / 3, 0]}>
           <torusGeometry args={[GLOBE_RADIUS * 1.24, 0.007, 8, 96]} />
@@ -393,18 +384,6 @@ function HolographicCloudWorld({
         </mesh>
       ))}
 
-      {/* Sweeping holographic scan ring */}
-      <mesh ref={scanRing} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[2.25, 0.013, 8, 120]} />
-        <meshBasicMaterial
-          color={palette.accent}
-          transparent
-          opacity={0.72}
-          blending={AdditiveBlending}
-          depthWrite={false}
-        />
-      </mesh>
-
       {/* Hologram projection cone & emitter base rings */}
       <mesh position={[0, -0.78, 0]}>
         <cylinderGeometry args={[2.35, 1.05, 1.8, 48, 1, true]} />
@@ -419,7 +398,6 @@ function HolographicCloudWorld({
       </mesh>
 
       {[
-        { y: -1.65, radius: 2.25, tube: 0.016, color: palette.accent, opacity: 0.78 },
         { y: -1.68, radius: 1.72, tube: 0.011, color: palette.violet, opacity: 0.65 },
         { y: -1.71, radius: 1.15, tube: 0.009, color: palette.cloud, opacity: 0.7 },
       ].map((ring, i) => (
