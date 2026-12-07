@@ -4,11 +4,15 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 
+type NavSubItem =
+  | { label: string; to: "/" | "/aws-services" | "/business-solutions"; hash?: string }
+  | { label: string; to: "/business-solutions/$slug"; params: { slug: string } };
+
 const NAV: {
   label: string;
   to: "/" | "/aws-services" | "/business-solutions" | "/about";
   hash?: string;
-  items?: { label: string; to: "/" | "/aws-services" | "/business-solutions"; hash?: string }[];
+  items?: NavSubItem[];
 }[] = [
   { label: "Home", to: "/", hash: "home" },
   {
@@ -25,9 +29,9 @@ const NAV: {
     label: "Business Solutions",
     to: "/business-solutions",
     items: [
-      { label: "Web Platforms", to: "/business-solutions", hash: "web-platforms" },
-      { label: "Data & Analytics", to: "/business-solutions", hash: "data-analytics" },
-      { label: "Process Automation", to: "/business-solutions", hash: "process-automation" },
+      { label: "Web Platforms", to: "/business-solutions/$slug", params: { slug: "web-platforms" } },
+      { label: "Data & Analytics", to: "/business-solutions/$slug", params: { slug: "data-analytics" } },
+      { label: "Process Automation", to: "/business-solutions/$slug", params: { slug: "process-automation" } },
     ],
   },
   {
@@ -77,8 +81,9 @@ export function Header() {
                     {item.items.map((s) => (
                       <Link
                         key={s.label}
-                        to={s.to}
-                        {...(s.hash ? { hash: s.hash } : {})}
+                        {...("params" in s
+                          ? { to: s.to, params: s.params }
+                          : { to: s.to, ...(s.hash ? { hash: s.hash } : {}) })}
                         className="block rounded-xl px-3 py-2.5 text-sm text-foreground hover:bg-accent hover:text-heading"
                       >
                         {s.label}

@@ -2,34 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, CircleCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "./SectionHeading";
+import { BUSINESS_SOLUTIONS } from "@/lib/business-solutions";
 import dashboardImg from "@/assets/laptop-dashboard.jpg";
-import awsCloudFrontIcon from "@/assets/aws-icons/aws-cloudfront.svg";
-import awsAthenaIcon from "@/assets/aws-icons/aws-athena.svg";
-import awsStepFunctionsIcon from "@/assets/aws-icons/aws-step-functions.svg";
-
-const SOLUTIONS = [
-  {
-    id: "web-platforms", iconSrc: awsCloudFrontIcon, iconAlt: "Amazon CloudFront Web Platforms icon", title: "Web Platforms",
-    intro: "Build a dependable digital foundation for your customers and your team.",
-    text: "From customer portals to business applications, we design AWS platforms that adapt to demand, protect your data and support faster releases.",
-    outcomes: ["Keep customer-facing applications available", "Scale capacity as traffic changes", "Release updates with automated delivery pipelines"],
-    tools: "Amazon EC2 · Amazon ECS · Amazon RDS · Amazon CloudFront",
-  },
-  {
-    id: "data-analytics", iconSrc: awsAthenaIcon, iconAlt: "Amazon Athena Data & Analytics icon", title: "Data & Analytics",
-    intro: "Turn scattered business data into a clearer view of performance.",
-    text: "Bring your data together with secure storage, reliable pipelines and reporting that helps teams make informed decisions across the business.",
-    outcomes: ["Connect data from different business systems", "Reduce manual reporting and reconciliation", "Track the metrics that matter to your team"],
-    tools: "Amazon S3 · AWS Glue · Amazon Athena · Amazon QuickSight",
-  },
-  {
-    id: "process-automation", iconSrc: awsStepFunctionsIcon, iconAlt: "AWS Step Functions Process Automation icon", title: "Process Automation",
-    intro: "Give your people more time for work that makes a difference.",
-    text: "Replace repetitive handoffs with connected workflows, event-driven services and integrations tailored to the way your business operates.",
-    outcomes: ["Automate routine tasks and approvals", "Connect applications without manual handoffs", "Track workflow progress and handle exceptions"],
-    tools: "AWS Lambda · AWS Step Functions · Amazon EventBridge · Amazon API Gateway",
-  },
-];
 
 export function BusinessSolutionsContent() {
   return (
@@ -51,7 +25,7 @@ export function BusinessSolutionsContent() {
       <section className="container-site py-16">
         <SectionHeading title="Built Around Your Business" sub="Start with the challenge. Choose the technology that fits." />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {SOLUTIONS.map(({ id, iconSrc, iconAlt, title, intro }) => (
+          {BUSINESS_SOLUTIONS.map(({ id, iconSrc, iconAlt, title, intro }) => (
             <article key={id} className="group flex flex-col rounded-lg border border-border bg-card p-6 shadow-card">
               <img
                 src={iconSrc}
@@ -63,7 +37,9 @@ export function BusinessSolutionsContent() {
               />
               <h2 className="mt-5 text-xl font-bold tracking-normal">{title}</h2>
               <p className="mb-6 mt-3 leading-relaxed text-muted-foreground">{intro}</p>
-              <Button variant="outline-brand" asChild className="mt-auto self-start"><Link to="/business-solutions" hash={id}>Explore solution <ArrowRight /></Link></Button>
+              <Button variant="outline-brand" asChild className="mt-auto self-start">
+                <Link to="/business-solutions/$slug" params={{ slug: id }}>Explore solution <ArrowRight /></Link>
+              </Button>
             </article>
           ))}
         </div>
@@ -71,7 +47,7 @@ export function BusinessSolutionsContent() {
 
       <section className="bg-secondary">
         <div className="container-site divide-y divide-border">
-          {SOLUTIONS.map(({ id, iconSrc, iconAlt, title, text, outcomes, tools }, index) => (
+          {BUSINESS_SOLUTIONS.map(({ id, number, iconSrc, iconAlt, title, text, outcomes, toolsSummary }) => (
             <article key={id} id={id} className="grid scroll-mt-24 gap-8 py-14 md:grid-cols-2 md:gap-16">
               <div>
                 <div className="flex items-center gap-3 text-brand-deep">
@@ -83,15 +59,18 @@ export function BusinessSolutionsContent() {
                     loading="lazy"
                     className="h-8 w-8 rounded-lg shadow-sm"
                   />
-                  <span className="text-sm font-bold">0{index + 1}</span>
+                  <span className="text-sm font-bold">{number}</span>
                 </div>
                 <h2 className="mt-4 text-3xl font-extrabold tracking-normal">{title}</h2>
                 <p className="mt-4 leading-relaxed text-muted-foreground">{text}</p>
+                <Button variant="outline-brand" asChild className="mt-6">
+                  <Link to="/business-solutions/$slug" params={{ slug: id }}>Explore {title} <ArrowRight /></Link>
+                </Button>
               </div>
               <div>
                 <h3 className="text-base font-bold tracking-normal">What your business can achieve</h3>
                 <ul className="mt-5 space-y-4">{outcomes.map(outcome => <li key={outcome} className="flex gap-3"><CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-deep" /><span>{outcome}</span></li>)}</ul>
-                <p className="mt-6 border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-heading">Technology options</span><br />{tools}</p>
+                <p className="mt-6 border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-heading">Technology options</span><br />{toolsSummary}</p>
               </div>
             </article>
           ))}

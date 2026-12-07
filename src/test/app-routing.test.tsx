@@ -11,6 +11,10 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/business-solutions").at(-1)?.routeId).toBe("/business-solutions");
   });
+  it("matches individual business solution detail pages", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/business-solutions/web-platforms").at(-1)?.routeId).toBe("/business-solutions_/$slug");
+  });
   it("matches the AWS services page", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/aws-services").at(-1)?.routeId).toBe("/aws-services");

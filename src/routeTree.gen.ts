@@ -18,6 +18,7 @@ import { Route as BusinessSolutionsRouteImport } from './routes/business-solutio
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as OurTeamRouteImport } from './routes/our-team'
 import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
+import { Route as BusinessSolutionsSlugRouteImport } from './routes/business-solutions_.$slug'
 import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -64,6 +65,11 @@ const AuthenticatedTeamRoute = AuthenticatedTeamRouteImport.update({
   path: '/team',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const BusinessSolutionsSlugRoute = BusinessSolutionsSlugRouteImport.update({
+  id: '/business-solutions_/$slug',
+  path: '/business-solutions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
   id: '/case-studies/$slug',
   path: '/case-studies/$slug',
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/our-team': typeof OurTeamRoute
   '/team': typeof AuthenticatedTeamRoute
+  '/business-solutions/$slug': typeof BusinessSolutionsSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
 }
 export interface FileRoutesByTo {
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/our-team': typeof OurTeamRoute
   '/team': typeof AuthenticatedTeamRoute
+  '/business-solutions/$slug': typeof BusinessSolutionsSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
 }
 export interface FileRoutesById {
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/our-team': typeof OurTeamRoute
   '/_authenticated/team': typeof AuthenticatedTeamRoute
+  '/business-solutions_/$slug': typeof BusinessSolutionsSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
 }
 export interface FileRouteTypes {
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/our-team'
     | '/team'
+    | '/business-solutions/$slug'
     | '/case-studies/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/our-team'
     | '/team'
+    | '/business-solutions/$slug'
     | '/case-studies/$slug'
   id:
     | '__root__'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/our-team'
     | '/_authenticated/team'
+    | '/business-solutions_/$slug'
     | '/case-studies/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   BusinessSolutionsRoute: typeof BusinessSolutionsRoute
   ContactRoute: typeof ContactRoute
   OurTeamRoute: typeof OurTeamRoute
+  BusinessSolutionsSlugRoute: typeof BusinessSolutionsSlugRoute
   CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
 }
 
@@ -219,6 +232,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTeamRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/business-solutions_/$slug': {
+      id: '/business-solutions_/$slug'
+      path: '/business-solutions/$slug'
+      fullPath: '/business-solutions/$slug'
+      preLoaderRoute: typeof BusinessSolutionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/case-studies/$slug': {
       id: '/case-studies/$slug'
       path: '/case-studies/$slug'
@@ -249,6 +269,7 @@ const rootRouteChildren: RootRouteChildren = {
   BusinessSolutionsRoute: BusinessSolutionsRoute,
   ContactRoute: ContactRoute,
   OurTeamRoute: OurTeamRoute,
+  BusinessSolutionsSlugRoute: BusinessSolutionsSlugRoute,
   CaseStudiesSlugRoute: CaseStudiesSlugRoute,
 }
 export const routeTree = rootRouteImport
