@@ -1,4 +1,4 @@
-import { ChartLine, CircleCheck, Coins, Leaf, Rocket, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChartLine, CircleCheck } from "lucide-react";
 import laptopImg from "@/assets/laptop-dashboard.jpg";
 import awsMigrationIcon from "@/assets/aws-icons/aws-migration.svg";
 import awsArchitectureIcon from "@/assets/aws-icons/aws-architecture.svg";
@@ -6,10 +6,11 @@ import awsSecurityIcon from "@/assets/aws-icons/aws-security.svg";
 import awsDevopsIcon from "@/assets/aws-icons/aws-devops.svg";
 import awsCostIcon from "@/assets/aws-icons/aws-cost.svg";
 import awsSustainableIcon from "@/assets/aws-icons/aws-sustainable.svg";
+import awsCodeBuildIcon from "@/assets/aws-icons/aws-codebuild.svg";
+import awsCloudWatchIcon from "@/assets/aws-icons/aws-cloudwatch.svg";
 import { SectionHeading } from "./SectionHeading";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 
 const SERVICES = [
   { iconSrc: awsMigrationIcon, iconAlt: "AWS Migration service icon", title: "Cloud Migration", text: "Move to AWS with minimal downtime and zero data loss." },
@@ -93,10 +94,10 @@ export function BusinessTasks() {
 }
 
 const IMPACT = [
-  { icon: Rocket, title: "Faster Delivery", text: "Launch new features and products up to 3x faster with automated pipelines." },
-  { icon: Coins, title: "Cost Savings", text: "Pay only for what you use and cut waste with continuous optimization." },
-  { icon: ShieldCheck, title: "Higher Reliability", text: "Multi-AZ designs and proactive monitoring keep you always online." },
-  { icon: Leaf, title: "Sustainable Growth", text: "Scale your business while shrinking your carbon footprint." },
+  { iconSrc: awsCodeBuildIcon, iconAlt: "AWS CodeBuild automated delivery icon", title: "Faster Delivery", text: "Launch new features and products up to 3x faster with automated pipelines." },
+  { iconSrc: awsCostIcon, iconAlt: "AWS Cost Management optimization icon", title: "Cost Savings", text: "Pay only for what you use and cut waste with continuous optimization." },
+  { iconSrc: awsCloudWatchIcon, iconAlt: "AWS CloudWatch reliability monitoring icon", title: "Higher Reliability", text: "Multi-AZ designs and proactive monitoring keep you always online." },
+  { iconSrc: awsMigrationIcon, iconAlt: "AWS sustainable cloud infrastructure icon", title: "Sustainable Growth", text: "Scale your business while shrinking your carbon footprint." },
 ];
 
 export function Impact() {
@@ -104,11 +105,16 @@ export function Impact() {
     <section className="container-site py-20">
       <SectionHeading title="Business Impact with EcoCloud Tech" />
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {IMPACT.map(({ icon: Icon, title, text }) => (
-          <article key={title} className="flex gap-4 rounded-2xl bg-secondary p-6 transition-all hover:-translate-y-1 hover:shadow-card">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-primary-foreground">
-              <Icon className="h-6 w-6" />
-            </span>
+        {IMPACT.map(({ iconSrc, iconAlt, title, text }) => (
+          <article key={title} className="group flex gap-4 rounded-2xl bg-secondary p-6 transition-all hover:-translate-y-1 hover:shadow-card">
+            <img
+              src={iconSrc}
+              alt={iconAlt}
+              width={48}
+              height={48}
+              loading="lazy"
+              className="h-12 w-12 shrink-0 rounded-xl shadow-sm transition-transform duration-200 group-hover:scale-105"
+            />
             <div>
               <h3 className="text-base font-bold">{title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
