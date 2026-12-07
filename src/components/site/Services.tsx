@@ -1,17 +1,23 @@
-import { ChartLine, CircleCheck, CloudUpload, Coins, Infinity as InfinityIcon, Layers, Leaf, PiggyBank, Rocket, ShieldCheck } from "lucide-react";
+import { ChartLine, CircleCheck, Coins, Leaf, Rocket, ShieldCheck } from "lucide-react";
 import laptopImg from "@/assets/laptop-dashboard.jpg";
+import awsMigrationIcon from "@/assets/aws-icons/aws-migration.svg";
+import awsArchitectureIcon from "@/assets/aws-icons/aws-architecture.svg";
+import awsSecurityIcon from "@/assets/aws-icons/aws-security.svg";
+import awsDevopsIcon from "@/assets/aws-icons/aws-devops.svg";
+import awsCostIcon from "@/assets/aws-icons/aws-cost.svg";
+import awsSustainableIcon from "@/assets/aws-icons/aws-sustainable.svg";
 import { SectionHeading } from "./SectionHeading";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 const SERVICES = [
-  { icon: CloudUpload, title: "Cloud Migration", text: "Move to AWS with minimal downtime and zero data loss." },
-  { icon: Layers, title: "Cloud Architecture", text: "Design scalable, resilient and well-architected systems." },
-  { icon: ShieldCheck, title: "Security & Compliance", text: "Meet industry standards with built-in, layered security." },
-  { icon: InfinityIcon, title: "DevOps on AWS", text: "Automate, build and release faster with CI/CD pipelines." },
-  { icon: PiggyBank, title: "Cost Optimization", text: "Reduce spend with right-sizing and smart savings plans." },
-  { icon: Leaf, title: "Sustainable Cloud", text: "Lower carbon footprint with greener, efficient workloads." },
+  { iconSrc: awsMigrationIcon, iconAlt: "AWS Migration service icon", title: "Cloud Migration", text: "Move to AWS with minimal downtime and zero data loss." },
+  { iconSrc: awsArchitectureIcon, iconAlt: "AWS Cloud Architecture VPC icon", title: "Cloud Architecture", text: "Design scalable, resilient and well-architected systems." },
+  { iconSrc: awsSecurityIcon, iconAlt: "AWS Shield Security service icon", title: "Security & Compliance", text: "Meet industry standards with built-in, layered security." },
+  { iconSrc: awsDevopsIcon, iconAlt: "AWS CodePipeline DevOps service icon", title: "DevOps on AWS", text: "Automate, build and release faster with CI/CD pipelines." },
+  { iconSrc: awsCostIcon, iconAlt: "AWS Cost & Analytics service icon", title: "Cost Optimization", text: "Reduce spend with right-sizing and smart savings plans." },
+  { iconSrc: awsSustainableIcon, iconAlt: "AWS Lambda Sustainable Compute icon", title: "Sustainable Cloud", text: "Lower carbon footprint with greener, efficient workloads." },
 ];
 
 export function Services() {
@@ -19,14 +25,19 @@ export function Services() {
     <section id="services" className="container-site py-20">
       <SectionHeading title="Our AWS Services" sub="End-to-end AWS cloud services to build, run and grow your business." />
       <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
-        {SERVICES.map(({ icon: Icon, title, text }) => (
+        {SERVICES.map(({ iconSrc, iconAlt, title, text }) => (
           <article
             key={title}
             className="group rounded-2xl border border-border bg-secondary p-6 shadow-card transition-all hover:-translate-y-1 hover:border-brand/40 hover:bg-card hover:shadow-float"
           >
-            <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-light text-brand-deep transition-colors group-hover:bg-brand group-hover:text-primary-foreground">
-              <Icon className="h-7 w-7" />
-            </span>
+            <img
+              src={iconSrc}
+              alt={iconAlt}
+              width={56}
+              height={56}
+              loading="lazy"
+              className="h-14 w-14 rounded-xl shadow-sm transition-transform duration-200 group-hover:scale-105"
+            />
             <h3 className="mt-5 text-base font-bold">{title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
           </article>
