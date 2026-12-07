@@ -148,6 +148,27 @@ const FOUNDERS = [
   },
 ];
 
+const TEAM_MEMBERS = [
+  {
+    id: "suhail-name",
+    initials: "SK",
+    name: "Md. Suhail Khan",
+    role: "Data Engineering Associate",
+    bio: "Suhail develops Python-based data workflows and intelligent document processing solutions at EcoCloud. His work combines AWS cloud services, SQL, OCR and Generative AI to extract, transform and organize structured and unstructured data. He holds an M.Tech in Data Science and brings a focus on reusable automation and cloud-based AI solutions.",
+    skillsLabel: "Suhail's skills",
+    skills: ["Python & SQL", "AWS", "Data Engineering", "Document Intelligence", "Generative AI"],
+  },
+  {
+    id: "alam-name",
+    initials: "AB",
+    name: "Y Alam Basha",
+    role: "DevOps Engineer",
+    bio: "Alam focuses on DevOps engineering and cloud infrastructure automation at EcoCloud. He builds and maintains CI/CD pipelines, infrastructure-as-code workflows, containerized deployments, and resilient AWS environments with a focus on security, reliability, and operational efficiency.",
+    skillsLabel: "Alam's skills",
+    skills: ["AWS", "DevOps Engineering", "CI/CD Pipelines", "Infrastructure as Code", "Containers & Monitoring"],
+  },
+];
+
 const TEAM_EXPERTISE = [
   { icon: CloudCog, title: "Cloud & Architecture", text: "Cloud migration, infrastructure design and managed services across AWS and Microsoft Cloud." },
   { icon: ShieldCheck, title: "Security & Operations", text: "A security-first approach to reliable cloud operations and business continuity." },
@@ -199,27 +220,26 @@ export function OurTeam({ showPageLink = true }: { showPageLink?: boolean }) {
           </article>
         ))}
       </div>
-      <h3 className="mt-10 text-lg font-bold">Data & AI Team</h3>
-      <article aria-labelledby="suhail-name" className="mt-5 flex flex-col gap-6 rounded-lg border border-border bg-card p-6 shadow-card sm:flex-row sm:p-8">
-        <div aria-hidden="true" className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-brand-light text-3xl font-extrabold text-brand-deep">
-          SK
-        </div>
-        <div className="min-w-0 max-w-3xl">
-          <h3 id="suhail-name" className="text-xl font-extrabold">Md. Suhail Khan</h3>
-          <p className="mt-1 text-sm font-semibold text-brand-deep">Data Engineering Associate</p>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Suhail develops Python-based data workflows and intelligent document processing solutions at EcoCloud.
-            His work combines AWS cloud services, SQL, OCR and Generative AI to extract, transform and organize
-            structured and unstructured data. He holds an M.Tech in Data Science and brings a focus on reusable
-            automation and cloud-based AI solutions.
-          </p>
-          <ul aria-label="Suhail's skills" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-brand-deep">
-            {["Python & SQL", "AWS", "Data Engineering", "Document Intelligence", "Generative AI"].map((skill) => (
-              <li key={skill}>{skill}</li>
-            ))}
-          </ul>
-        </div>
-      </article>
+      <h3 className="mt-10 text-lg font-bold">Engineering, Data &amp; AI Team</h3>
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        {TEAM_MEMBERS.map((member) => (
+          <article key={member.id} aria-labelledby={member.id} className="flex flex-col gap-6 rounded-lg border border-border bg-card p-6 shadow-card sm:flex-row sm:p-7">
+            <div aria-hidden="true" className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-brand-light text-2xl font-extrabold text-brand-deep sm:h-28 sm:w-28 sm:text-3xl">
+              {member.initials}
+            </div>
+            <div className="min-w-0 max-w-3xl">
+              <h3 id={member.id} className="text-xl font-extrabold">{member.name}</h3>
+              <p className="mt-1 text-sm font-semibold text-brand-deep">{member.role}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
+              <ul aria-label={member.skillsLabel} className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-brand-deep">
+                {member.skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
       <div className="mt-12 border-t border-border pt-8">
         <h3 className="text-lg font-bold">Our Expertise</h3>
         <ul className="mt-6 grid gap-8 md:grid-cols-3">
