@@ -32,23 +32,27 @@ export function AboutHero() {
 }
 
 const STATS = [
-  { value: "2015", label: "Founded in Bengaluru" },
   { value: "500+", label: "Companies served nationwide" },
-  { value: "18+", label: "Years of cloud expertise" },
-  { value: "2", label: "Offices — Bengaluru & Hyderabad" },
+  { value: "20+", label: "Years of IT & cloud delivery" },
 ];
 
 export function AboutStats() {
   return (
     <section className="container-site -mt-10">
-      <ul className="grid gap-4 rounded-2xl bg-card p-6 shadow-float sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 rounded-2xl bg-card p-6 shadow-float lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)] lg:items-stretch">
         {STATS.map((s) => (
-          <li key={s.label} className="rounded-xl bg-brand-light p-5 text-center">
+          <div key={s.label} className="flex flex-col justify-center rounded-xl bg-brand-light p-5 text-center">
             <p className="text-3xl font-extrabold text-brand-deep">{s.value}</p>
             <p className="mt-1 text-sm font-medium text-heading">{s.label}</p>
-          </li>
+          </div>
         ))}
-      </ul>
+        <div className="flex items-center rounded-xl bg-brand-light p-5 text-center lg:text-left">
+          <p className="text-sm font-semibold leading-relaxed text-heading sm:text-base">
+            20+ years delivering IT products, software licensing, and managed services across AI infrastructure, cloud
+            computing, cybersecurity, and enterprise support.
+          </p>
+        </div>
+      </div>
     </section>
   );
 }
@@ -64,7 +68,7 @@ export function VisionMission() {
           </span>
           <h3 className="mt-5 text-xl font-extrabold">Our Vision</h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            To become a leader in multi-cloud services, empowering businesses across India. Our vision is rooted in 18 years
+            To become a leader in multi-cloud services, empowering businesses across India. Our vision is rooted in 20+ years
             of deep technical expertise across multiple cloud platforms, combined with a commitment to exceptional customer
             service — bridging the skills gap and simplifying access to advanced cloud and AI technologies.
           </p>
